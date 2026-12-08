@@ -7198,7 +7198,8 @@ export function createMindMcpServer(client: MindClient): McpServer {
         .describe("Which email operation to perform."),
       mode: z.string().optional().describe("Mailbox mode, e.g. 'user' — most actions (default 'user')."),
       thread_id: z.string().optional().describe("Thread id — required for action=thread."),
-      message_id: z.string().optional().describe("Message id — required for action=message; also draft (reply target)/draft_save (required)."),
+      message_id: z.string().optional().describe("Message id — required for action=message; also draft (reply target)/draft_save (reply target; omit for a new draft and pass to/subject)."),
+      draft_id: z.string().optional().describe("Draft id — draft_save: update that draft in place instead of creating a new one."),
       q: z.string().optional().describe("Search query — required for search."),
       limit: z.number().int().optional().describe("Max results — search/inbox (as 'top')."),
       top: z.number().int().optional().describe("Max results to sync/list — inbox/sync (default 25)."),
@@ -7210,9 +7211,10 @@ export function createMindMcpServer(client: MindClient): McpServer {
       thread_context: z.string().optional().describe("Pre-fetched thread context to skip a lookup — draft."),
       remember_instruction: z.boolean().optional().describe("Promote the instruction to a standing voice correction — draft."),
       body_text: z.string().optional().describe("Draft/send body text — draft_save (required)/send."),
-      to: z.array(z.string()).optional().describe("Recipient addresses — send (required unless reply_to_message_id is set)."),
-      cc: z.array(z.string()).optional().describe("CC addresses — send."),
-      subject: z.string().optional().describe("Subject line — send."),
+      to: z.array(z.string()).optional().describe("Recipient addresses — send (required unless reply_to_message_id is set)/draft_save (new draft)."),
+      cc: z.array(z.string()).optional().describe("CC addresses — send/draft_save."),
+      bcc: z.array(z.string()).optional().describe("BCC addresses — draft_save."),
+      subject: z.string().optional().describe("Subject line — send/draft_save (new draft)."),
       body: z.string().optional().describe("Send body (HTML/plain) — send (either body or body_text required)."),
       reply_to_message_id: z.string().optional().describe("Reply target message id — send."),
       instruction: z.string().optional().describe("Voice instruction text — required for voice_pref_set/voice_pref_clear."),
@@ -7256,9 +7258,15 @@ export function createMindMcpServer(client: MindClient): McpServer {
               ])
             );
           case "draft_save": {
-            const m = need(args, ["message_id", "body_text"]);
+            const m = need(args, ["body_text"]);
             if (m) return err(m);
-            return ok(await client.call("POST", `${base}/draft/save`, args, [], [], ["mode", "message_id", "body_text"]));
+            if (!args.message_id && !args.draft_id && !(args.to && args.to.length) && !args.subject)
+              return err("Error: draft_save needs message_id (reply draft), draft_id (update), or to/subject (new draft).");
+            return ok(
+              await client.call("POST", `${base}/draft/save`, args, [], [], [
+                "mode", "message_id", "draft_id", "body_text", "to", "cc", "bcc", "subject",
+              ])
+            );
           }
           case "send": {
             if (!args.body && !args.body_text) return err("Error: body or body_text required for send.");
