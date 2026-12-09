@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.32.4] - 2026-12-09
+
+### Added - tool annotations on all 48 tools
+
+- Every tool now returns MCP `annotations` in `tools/list`: a `title` and the `readOnlyHint`, `destructiveHint`, `idempotentHint` and `openWorldHint` hints, so hosts can auto-approve read-only tools and confirm destructive or outward-facing ones. The map lives in `src/tool-annotations.ts`; `test/tool-annotations.test.mjs` fails if a new tool ships without an entry.
+- `backend/data/mcp_tools.json` (the hosted `/mcp` catalog) is regenerated, so the remote endpoint serves the same annotations.
+
+### Added - Docker and Glama
+
+- `Dockerfile` and `.dockerignore`: build and run the stdio server in a container (`docker run -i --rm -e MIND_API_KEY=... mind-mcp`).
+- `glama.json` names the maintainer for the Glama directory listing. The README Glama badge points at the current `theastraway/MIND_mcp` listing.
+
+### Changed - clearer tool descriptions
+
+- `mind_timer`, `mind_books`, `mind_share`, `mind_forms`, `mind_library`, `mind_checklists` and `mind_sheets` now say when to use them, which neighbouring tool to use instead, which actions are permanent, and what they return.
+
 ## [0.32.3] - 2026-12-02
 
 ### Changed — license and repository

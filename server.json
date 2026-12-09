@@ -8,12 +8,12 @@
     "url": "https://github.com/theastraway/MIND_mcp",
     "source": "github"
   },
-  "version": "0.32.3",
+  "version": "0.32.4",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@astramindapp/mcp-server",
-      "version": "0.32.3",
+      "version": "0.32.4",
       "transport": {
         "type": "stdio"
       },

@@ -4,7 +4,7 @@
 
 [![MIND - listed on Serverdex](https://serverdex.io/brand/badge.svg)](https://serverdex.io/server/io-github-theastraway-mind?utm_source=badge)
 
-[![MIND MCP server on Glama](https://glama.ai/mcp/servers/theastraway/mind-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/theastraway/mind-mcp-server)
+[![MIND MCP server on Glama](https://glama.ai/mcp/servers/theastraway/MIND_mcp/badges/score.svg)](https://glama.ai/mcp/servers/theastraway/MIND_mcp)
 
 **MIND MCP Server** — The most complete AI memory layer available. 48 tools, 430 actions.
 
@@ -167,6 +167,29 @@ Add to `.cursor/mcp.json`:
 }
 ```
 
+#### Docker
+
+The repo ships a `Dockerfile` that builds the stdio server from source:
+
+```bash
+docker build -t mind-mcp .
+docker run -i --rm -e MIND_API_KEY=mind_your_key_here mind-mcp
+```
+
+MCP client config for the container:
+
+```json
+{
+  "mcpServers": {
+    "mind": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "-e", "MIND_API_KEY", "mind-mcp"],
+      "env": { "MIND_API_KEY": "mind_your_key_here" }
+    }
+  }
+}
+```
+
 #### Any MCP-Compatible Agent
 
 The server works with any tool that supports Model Context Protocol — Claude, GPT, Gemini, Llama, or any future model.
@@ -226,6 +249,8 @@ Your AI Agent  <-->  MCP Protocol  <-->  MIND MCP Server  <-->  Personal Knowled
 | Mobile app | No | No | No | **Yes** |
 
 ## Tool Reference
+
+Every tool declares MCP tool annotations: a human-readable `title` plus `readOnlyHint`, `destructiveHint`, `idempotentHint` and `openWorldHint`. Read-only tools (`mind_query`, `mind_graph`, `mind_folder_suggest`, `mind_list_templates`, `mind_get_template`, `mind_social_analytics`) are safe to auto-approve. Tools with a delete, revoke or void action are marked destructive, and tools that reach outside MIND (email, e-signature, public feed, web research, OSINT, GitHub and Drive sync, publishing accounts) are marked open-world, so hosts can ask before running them. The full map is in `src/tool-annotations.ts`.
 
 ### `mind_query` — Search Your Knowledge Graph
 

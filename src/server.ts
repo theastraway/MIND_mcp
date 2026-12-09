@@ -36,7 +36,7 @@
  *     mind_forms (Quill forms), mind_library (bookshelf)
  */
 
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer, type RegisteredTool } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { SubscribeRequestSchema, UnsubscribeRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
 import { MindApiError, MindClient, type ContextResponse } from "./mind-client.js";
@@ -49,6 +49,7 @@ import {
   buildSyncHeartbeatPrompt,
   AGENT_SESSION_REPLIES_RULE,
 } from "./integration-guide.js";
+import { TOOL_ANNOTATIONS } from "./tool-annotations.js";
 
 // ─── Shared MCP result helpers ──────────────────────────────
 // Prefer these over inline `catch (err) → "mind_x error: ${err}"` in new
@@ -174,7 +175,7 @@ export function createMindMcpServer(client: MindClient): McpServer {
   const server = new McpServer(
     {
       name: "mind",
-      version: "0.32.3",
+      version: "0.32.4",
     },
     {
       // Returned to every client in the MCP `initialize` response — the first
@@ -182,6 +183,17 @@ export function createMindMcpServer(client: MindClient): McpServer {
       instructions: SERVER_INSTRUCTIONS,
     },
   );
+
+  // Attach MCP ToolAnnotations (title, read-only / destructive / idempotent /
+  // open-world hints) to every mind_* tool as it registers. The map lives in
+  // tool-annotations.ts so the 48 registrations below stay untouched.
+  const registerTool = server.tool.bind(server) as (...args: unknown[]) => RegisteredTool;
+  (server as unknown as { tool: (...args: unknown[]) => RegisteredTool }).tool = (...args: unknown[]) => {
+    const registered = registerTool(...args);
+    const annotations = TOOL_ANNOTATIONS[args[0] as string];
+    if (annotations) registered.update({ annotations });
+    return registered;
+  };
 
   // ─── mind://integration-guide ───────────────────────────
   // The full integration playbook, readable on demand by any MCP client.
@@ -7077,7 +7089,7 @@ export function createMindMcpServer(client: MindClient): McpServer {
   // ─── mind_sheets ────────────────────────────────────────
   server.tool(
     "mind_sheets",
-    "MIND Sheets — Airtable-style tables at m-i-n-d.ai/#/sheets. Actions: tables_list, table_create, table_update, table_delete, column_add, column_update, column_delete, columns_reorder, rows_list, row_create, row_update, row_delete, rows_bulk_delete, export_csv (returns raw CSV text).",
+    "MIND Sheets: Airtable-style tables at m-i-n-d.ai/#/sheets for structured records with typed columns. Use it when data is tabular (lists, trackers, inventories); use mind_crm for contacts and mind_remember for prose. Actions: tables_list, table_create, table_update, table_delete, column_add, column_update, column_delete, columns_reorder, rows_list, row_create, row_update, row_delete, rows_bulk_delete (deletes are permanent), export_csv. Returns JSON, except export_csv which returns raw CSV text.",
     {
       action: z
         .enum([
@@ -7305,7 +7317,7 @@ export function createMindMcpServer(client: MindClient): McpServer {
   // ─── mind_checklists ────────────────────────────────────
   server.tool(
     "mind_checklists",
-    "Kanon checklists at kanon.theastraway.com, attached to Life items or tasks. Actions: templates_list, template_get, template_create, template_update, template_delete, list, get, create, update, delete, toggle_item, complete, progress (rollup for a parent_type+parent_id).",
+    "Kanon checklists (kanon.theastraway.com): reusable step lists attached to a Life item or task. Use it to run a repeatable procedure (create a checklist from a template, tick items, read progress) or to maintain the templates. Use mind_tasks or mind_todos for standalone work items. Actions: templates_list, template_get, template_create, template_update, template_delete, list, get, create, update, delete, toggle_item (check or uncheck one item), complete, progress (rollup for a parent_type+parent_id). Returns the checklist or rollup as JSON.",
     {
       action: z
         .enum(["templates_list", "template_get", "template_create", "template_update", "template_delete", "list", "get", "create", "update", "delete", "toggle_item", "complete", "progress"])
@@ -7602,7 +7614,7 @@ export function createMindMcpServer(client: MindClient): McpServer {
   // ─── mind_books ─────────────────────────────────────────
   server.tool(
     "mind_books",
-    "MIND Books — small-business accounting at m-i-n-d.ai/#/mind-books. Actions: overview, vendors_list, vendor_create, customers_list, customer_create, accounts, bills, invoices, health.",
+    "MIND Books: small-business accounting at m-i-n-d.ai/#/mind-books. Use it to read the books (overview, chart of accounts, bills, invoices, ledger health) and to add vendors or customers. For sending or chasing invoices use mind_invoices; for personal money use mind_moneymind. Actions: overview, vendors_list, vendor_create, customers_list, customer_create, accounts, bills, invoices, health. Nothing here deletes data. Returns JSON.",
     {
       action: z.enum(["overview", "vendors_list", "vendor_create", "customers_list", "customer_create", "accounts", "bills", "invoices", "health"]).describe("Which MIND Books operation to perform."),
       display_name: z.string().optional().describe("Vendor/customer display name — required for vendor_create/customer_create."),
@@ -7654,7 +7666,7 @@ export function createMindMcpServer(client: MindClient): McpServer {
   // ─── mind_timer ─────────────────────────────────────────
   server.tool(
     "mind_timer",
-    "Tempo time tracking. Actions: start, stop, current (the running entry, if any), entries_list, entry_create (manual entry), entry_update, entry_delete, summary.",
+    "Tempo time tracking: log billable or personal time against MIND work. Use it to start or stop a live timer, add or fix time entries after the fact, or total hours for a period. Use mind_tasks or mind_todos for the work itself; this tool only records time. Actions: start, stop, current (the running entry, if any), entries_list, entry_create (manual entry), entry_update, entry_delete (permanent), summary (hours rolled up). Returns the entry or list as JSON.",
     {
       action: z.enum(["start", "stop", "current", "entries_list", "entry_create", "entry_update", "entry_delete", "summary"]).describe("Which timer operation to perform."),
       description: z.string().optional().describe("What you're working on — start/entry_create/entry_update."),
@@ -7720,7 +7732,7 @@ export function createMindMcpServer(client: MindClient): McpServer {
   // ─── mind_forms ─────────────────────────────────────────
   server.tool(
     "mind_forms",
-    "Quill forms at m-i-n-d.ai/#/forms — public lead-capture forms that can auto-create CRM contacts / Life items. Actions: list, get, create, update, delete, submissions, public_get (read a published form by its public slug, no auth needed).",
+    "Quill forms at m-i-n-d.ai/#/forms: public intake forms whose submissions can auto-create CRM contacts or Life items. Use it to build or edit a form, read its submissions, or fetch a published form by slug. Actions: list, get, create, update, delete (removes the form and stops new submissions), submissions (responses for form_id), public_get (read a published form by its public slug, no auth needed). Returns the form or submissions as JSON.",
     {
       action: z.enum(["list", "get", "create", "update", "delete", "submissions", "public_get"]).describe("Which form operation to perform."),
       form_id: z.string().optional().describe("Form id — get/update/delete/submissions (required)."),
@@ -7783,7 +7795,7 @@ export function createMindMcpServer(client: MindClient): McpServer {
   // ─── mind_library ───────────────────────────────────────
   server.tool(
     "mind_library",
-    "MIND Library — personal bookshelf at m-i-n-d.ai/#/library. Actions: authors (author stats), books_list, book_get, book_content (chapter text/table of contents), book_companion (AI reading companion for a book), book_create, book_update, book_delete.",
+    "MIND Library: the owner's personal bookshelf at m-i-n-d.ai/#/library (books they read or write, with chapters). Use it to find a book, read its chapters, ask the reading companion about it, or add and edit books. For general documents use mind_remember; for knowledge questions use mind_query. Actions: authors (author stats), books_list, book_get, book_content (chapter text or table of contents), book_companion (AI reading companion answer for a book), book_create, book_update, book_delete (permanent). Returns JSON or chapter text.",
     {
       action: z.enum(["authors", "books_list", "book_get", "book_content", "book_companion", "book_create", "book_update", "book_delete"]).describe("Which library operation to perform."),
       book_id: z.string().optional().describe("Book id — every action except authors/books_list/book_create."),
@@ -7900,7 +7912,7 @@ export function createMindMcpServer(client: MindClient): McpServer {
   // _t_mind_share in backend/routes/mcp_server_routes.py 1:1.
   server.tool(
     "mind_share",
-    "Create and manage share links for a MIND document. Actions: create (default — mint a new share link), list (this document's share links), list_all (every share link across your documents), revoke (delete one share link).",
+    "Create and manage share links for one MIND document, so a person outside your MIND (or another MIND user by username) can read it. Use it when the owner asks to share, send a link to, or stop sharing a document; use mind_sessions share for agent sessions and mind_life share for Life items. Actions: create (default; mint a link, optional role, grantee_username, expires_in_days, password), list (this document's links), list_all (every link across your documents), revoke (delete one link; access stops at once). Returns the link URL and settings as JSON.",
     {
       action: z
         .enum(["create", "list", "list_all", "revoke"])
