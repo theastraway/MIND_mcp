@@ -59,6 +59,14 @@ export const TOOL_ANNOTATIONS: Record<string, ToolAnnotations> = {
   mind_folder_routes: write("Manage folder routing", { destructive: true }),
   mind_folder_suggest: read("Suggest a folder"),
   mind_share: write("Share documents", { destructive: true }),
+  mind_featured: {
+    // Reads other people's public MINDs: read-only, but an open world.
+    title: "Ask featured and public MINDs",
+    readOnlyHint: true,
+    destructiveHint: false,
+    idempotentHint: false,
+    openWorldHint: true,
+  },
 
   // Life, work and projects
   mind_life: write("Manage life items and calendar", { destructive: true }),

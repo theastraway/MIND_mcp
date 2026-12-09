@@ -175,7 +175,7 @@ export function createMindMcpServer(client: MindClient): McpServer {
   const server = new McpServer(
     {
       name: "mind",
-      version: "0.32.4",
+      version: "0.33.0",
     },
     {
       // Returned to every client in the MCP `initialize` response — the first
@@ -7959,6 +7959,75 @@ export function createMindMcpServer(client: MindClient): McpServer {
       } catch (e) {
         if (e instanceof MindApiError) return err(`mind_share ${action} failed (HTTP ${e.status}): ${apiDetail(e)}`);
         return err(`mind_share error: ${e instanceof Error ? e.message : String(e)}`);
+      }
+    }
+  );
+
+  // ─── mind_featured ──────────────────────────────────────
+  // Featured and public MINDs (e.g. GTA 6 MIND) from this one server: list
+  // them, ask one (the public chat path, answer with cited source URLs) or
+  // search its passages. Mirrors the hosted handler _t_mind_featured in
+  // backend/routes/mcp_server_routes.py; the REST side lives in
+  // backend/routes/public_mind_mcp_routes.py (/developer/v1/featured-minds).
+  server.tool(
+    "mind_featured",
+    "Discover and query featured and public MINDs, the knowledge bases other people publish on MIND (for example GTA 6 MIND, username gta_6_mind_fe3946), without connecting another MCP server. Actions: list (default; featured MINDs then every public MIND, each with username, display name, tagline, avatar and its own MCP URL; optional q filter, limit), ask (username + question: that MIND answers from its own documents through its public chat and cites sources with URLs; 20 per minute), search (username + query: matching passages with titles and source URLs, no LLM, 20 per minute; optional limit up to 20). Read-only. A private MIND answers 'not a public MIND'. Use mind_query for your own MIND.",
+    {
+      action: z
+        .enum(["list", "ask", "search"])
+        .optional()
+        .default("list")
+        .describe("list (default), ask or search."),
+      username: z
+        .string()
+        .optional()
+        .describe("The public MIND's username (from list), '@username' or its /m/{username} URL — required for ask and search."),
+      question: z.string().max(2000).optional().describe("The question to ask — required for ask."),
+      query: z.string().max(1000).optional().describe("Search text — required for search."),
+      q: z.string().optional().describe("Filter for list: matches username, display name or tagline."),
+      limit: z
+        .number()
+        .int()
+        .min(1)
+        .max(200)
+        .optional()
+        .describe("list: how many MINDs to return (default 50, max 200). search: passages (default 5, max 20)."),
+    },
+    async (args) => {
+      const { action } = args;
+      // Accept "@name" and pasted page or MCP URLs as well as the bare username.
+      const raw = String(args.username ?? "").trim();
+      const fromUrl = raw.match(/\/m\/([^/?#]+)/);
+      const username = (fromUrl ? fromUrl[1] : raw).replace(/^@+/, "").trim();
+      try {
+        switch (action) {
+          case "list":
+            return ok(await client.call("GET", "/developer/v1/featured-minds", args, [], ["q", "limit"]));
+          case "ask": {
+            if (!username) return err("Error: username required for ask. Call mind_featured list to find one.");
+            const question = String(args.question ?? args.query ?? "").trim();
+            if (!question) return err("Error: question required for ask.");
+            return ok(
+              await client.call("POST", "/developer/v1/featured-minds/{username}/ask", { username, question }, ["username"], [], ["question"])
+            );
+          }
+          case "search": {
+            if (!username) return err("Error: username required for search. Call mind_featured list to find one.");
+            const query = String(args.query ?? args.question ?? "").trim();
+            if (!query) return err("Error: query required for search.");
+            const limit = args.limit === undefined ? undefined : Math.min(20, args.limit);
+            return ok(
+              await client.call("POST", "/developer/v1/featured-minds/{username}/search", { username, query, limit }, ["username"], [], ["query", "limit"])
+            );
+          }
+          default: {
+            const _exhaustive: never = action;
+            return err(`Unknown action: ${_exhaustive}`);
+          }
+        }
+      } catch (e) {
+        if (e instanceof MindApiError) return err(`mind_featured ${action} failed (HTTP ${e.status}): ${apiDetail(e)}`);
+        return err(`mind_featured error: ${e instanceof Error ? e.message : String(e)}`);
       }
     }
   );

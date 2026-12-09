@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.33.0] - 2026-12-09
+
+### Added - mind_featured: ask featured and public MINDs
+
+- New tool `mind_featured` (49 tools). An agent can find and query the featured and public MINDs people publish on MIND, such as GTA 6 MIND (`gta_6_mind_fe3946`), from this one server instead of adding each MIND's own MCP server.
+  - `list` (default): featured MINDs in display order, then every public MIND. Each has its username, display name, tagline, avatar and MCP URL (`https://www.m-i-n-d.ai/m/{username}/mcp`). Optional `q` filter and `limit`.
+  - `ask`: `username` + `question`. The answer comes from that MIND's public chat, the same path, rate limit and billing as its web page and its own MCP server, with cited sources and their URLs.
+  - `search`: `username` + `query`. Matching passages with titles and source URLs, no LLM.
+  - `ask` and `search` allow 20 calls per minute per MIND account. A private MIND answers "not a public MIND". `username` also accepts `@name` or a pasted `/m/{username}` URL.
+- Annotations: read-only, open world.
+- Backed by `GET /developer/v1/featured-minds` and `POST /developer/v1/featured-minds/{username}/ask|search` (key scope `query`). The hosted `/mcp` serves the same tool.
+
 ## [0.32.4] - 2026-12-09
 
 ### Added - tool annotations on all 48 tools

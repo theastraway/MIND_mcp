@@ -6,7 +6,7 @@
 
 [![MIND MCP server on Glama](https://glama.ai/mcp/servers/theastraway/MIND_mcp/badges/score.svg)](https://glama.ai/mcp/servers/theastraway/MIND_mcp)
 
-**MIND MCP Server** — The most complete AI memory layer available. 48 tools, 430 actions.
+**MIND MCP Server** — The most complete AI memory layer available. 49 tools, 433 actions.
 
 Your AI agents forget everything between sessions. MIND fixes that. Connect any MCP-compatible agent to your personal knowledge graph — with emotional intelligence, CRM, life management, site-wide assignable tasks, social features, self-training, autonomous insights, an admin-only Agent Command Center with per-agent ticket queues, an admin-only **Featured Minds Portal** (curate the public marketplace at `m-i-n-d.ai` from any MCP client — model, public chat prompt, temperature, brand fields, write-through to the linked user's profile), and more.
 
@@ -14,7 +14,7 @@ Part of [MIND](https://github.com/theastraway/MIND): the apps, downloads and Dae
 
 **Self-describing.** Every connecting client receives a full integration briefing in the MCP `initialize` response, and can read the complete playbook from the `mind://integration-guide` resource — so any agent knows what MIND is, which integration path fits its runtime (MCP server / OpenClaw plugin / REST API), how to authenticate, and the session protocol, without being told.
 
-## 48 Tools
+## 49 Tools
 
 | Tool | Actions | What It Does |
 |------|---------|-------------|
@@ -24,6 +24,7 @@ Part of [MIND](https://github.com/theastraway/MIND): the apps, downloads and Dae
 | `mind_folder_routes` | 4 | Configure deterministic system-folder routing — which folder each kind of system-generated doc (life items, CRM, chat saves, tasks, training, trader signals, cloud imports) is filed into automatically |
 | `mind_folder_suggest` | 1 | Ask MIND which folder a piece of content belongs in, via its routing_hint + a cheap LLM picker |
 | `mind_share` | 4 | Create and manage share links for one MIND document — create (default), list, list_all, revoke |
+| `mind_featured` | 3 | Discover featured and public MINDs (e.g. GTA 6 MIND) and ask one with cited sources or search its passages — list (default), ask, search. Read-only |
 | `mind_context` | 1 | Load persistent identity, preferences, rules, priorities, recent activity |
 | `mind_sessions` | 30 | Log this agent's live session into MIND Chat → Agents — open/append/close, replies from BotsByMIND (inbox, heartbeat, wake targets), handoff, share, agent files, resume, group chats and @mentions |
 | `mind_life` | 16 | Goals, projects, tasks + full calendar management + productivity stats |

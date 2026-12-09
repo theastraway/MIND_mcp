@@ -2,18 +2,18 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.theastraway/mind",
   "title": "MIND",
-  "description": "MIND knowledge-graph memory for agents. 48 tools: CRM, Life, MoneyMIND, Budget, Sheets, Email, Sign.",
+  "description": "MIND knowledge-graph memory for agents. 49 tools: CRM, Life, MoneyMIND, Budget, Sheets, Email, Sign.",
   "websiteUrl": "https://www.m-i-n-d.ai",
   "repository": {
     "url": "https://github.com/theastraway/MIND_mcp",
     "source": "github"
   },
-  "version": "0.32.4",
+  "version": "0.33.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@astramindapp/mcp-server",
-      "version": "0.32.4",
+      "version": "0.33.0",
       "transport": {
         "type": "stdio"
       },

@@ -2250,8 +2250,9 @@ These are independent rulings. MIND does not outrank the owner; it is where your
 
 This is a compressed pointer, not the standard itself. Read the full binding text — gates, the sense catalog, the memory contract, the self-update protocol — at the resource \`mind://agent-standard\` (or the \`adopt-agent-standard\` prompt if your client has no resource reader) before you act on behalf of an owner for the first time — and then file it into MIND, per STANDARD RESIDENCY above.
 
-═══ TOOL MAP — 48 tools ═══
+═══ TOOL MAP — 49 tools ═══
 MEMORY      mind_query (semantic search) · mind_remember (store / list / delete) · mind_context (load identity + rules) · mind_folders (organize documents) · mind_folder_routes / mind_folder_suggest (routing) · mind_share (document share links)
+PUBLIC MINDS mind_featured (list featured and public MINDs such as GTA 6 MIND, ask one with cited sources, or search its passages; read-only)
 LIFE & WORK mind_life (goals, tasks, calendar — supports delete + bulk_delete) · mind_focuses (Focus → Project buckets) · mind_tasks (assignable, reportable work items) · mind_checklists (Kanon checklists — templates, runs, toggle, progress) · mind_automate (triggers + workflows) · mind_notify (notifications)
 PROJECTS    mind_workspaces (Workspace → Project → To-do containers, sharing) · mind_projects (projects in a workspace, portal status, progress) · mind_todos (project to-dos, threads, questions, decisions)
 AGENT SESSIONS mind_sessions (log this live session into MIND Chat → Agents — open/append/close/list/get/reply/inbox/handoff/sources; see the AGENT SESSION PROTOCOL above)
@@ -2320,13 +2321,14 @@ an agent that re-discovers the world each time.
 
 ${AGENT_SESSION_PROTOCOL_BODY}
 
-## 4. The 48 tools
+## 4. The 49 tools
 
 ### Memory
 - **mind_query** — semantic search across the knowledge graph. Returns RETRIEVED CONTEXT (documents, entries, entities, relationships) for YOU to synthesize — not a finished answer — and costs 0 credits. Pass \`retrieve_only=false\` to have MIND write the answer itself (spends credits). 5 search modes.
 - **mind_remember** — store/manage content. Actions: create, search, get, list, delete. Types: **PRIVATE**: \`document\` (long-form research/specs), \`entry\` (medium-form observations/agent logs — DEFAULT). **PUBLIC**: \`feed_post\` (a social-media post on the user's public feed — NEVER use unless the user explicitly said "post", "share", "tweet", "feed", or "thought to my feed"; deploy logs and agent outcomes belong in \`entry\`). \`thought\` is a deprecated alias for \`feed_post\`.
 - **mind_folders** — organize documents into folders. Actions: list, create, rename, move, delete, move_documents. Folders are a presentation layer — the graph still indexes every document regardless of folder. Typical flow: \`mind_remember\` create a document, then \`mind_folders\` move_documents to file it.
 - **mind_share** — create and manage share links for one MIND document. Actions: create (default — mint a link, optionally scoped to a \`grantee_username\`, with \`expires_in_days\`/\`password\`), list (this document's links), list_all (every link across your documents), revoke.
+- **mind_featured** — discover and query featured and public MINDs (other people's published MINDs, e.g. GTA 6 MIND \`gta_6_mind_fe3946\`) without connecting another MCP server. Actions: list (default — featured then public MINDs, each with its own MCP URL; optional \`q\`, \`limit\`), ask (\`username\` + \`question\`: an answer from that MIND's public chat with cited source URLs), search (\`username\` + \`query\`: matching passages with source URLs, no LLM). 20 calls per minute each for ask and search. A private MIND answers "not a public MIND". Maps to \`/developer/v1/featured-minds\`.
 - **mind_context** — load persistent identity, preferences, rules, priorities, recent activity as retrieved context (0 credits; YOU synthesize).
 
 ### Life & work
