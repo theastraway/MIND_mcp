@@ -6,6 +6,7 @@
  */
 
 import { edgeFallbackFetch } from "./edge-fallback.js";
+import { MIND_CLIENT, MIND_CLIENT_HEADER } from "./client-id.js";
 
 export interface MindClientConfig {
   baseUrl: string;
@@ -631,6 +632,7 @@ export class MindClient {
     const headers: Record<string, string> = {
       "X-API-Key": this.apiKey,
       "Content-Type": "application/json",
+      [MIND_CLIENT_HEADER]: MIND_CLIENT,
     };
     // An explicit unlock_token argument (carried in from the hosted-MCP-style
     // tool call) always wins over whatever this session has remembered in

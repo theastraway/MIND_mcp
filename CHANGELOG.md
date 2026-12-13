@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.33.1] - 2026-12-13
+
+### Added - X-MIND-Client header
+
+- Every MIND API call from the server (tools, `poll`, `setup`) now sends `X-MIND-Client: @astramindapp/mcp-server@<version>`. MIND uses it only to count calls and distinct users per integration (the integration scoreboard). It carries no user data.
+
 ## [0.33.0] - 2026-12-09
 
 ### Added - mind_featured: ask featured and public MINDs

@@ -28,6 +28,7 @@ import * as path from "path";
 import * as os from "os";
 import * as readline from "readline";
 import { connectViaBrowser } from "./oauth-connect.js";
+import { MIND_CLIENT, MIND_CLIENT_HEADER } from "./client-id.js";
 
 const HOME = os.homedir();
 
@@ -260,7 +261,7 @@ async function validateApiKey(
 ): Promise<{ valid: boolean; error?: string }> {
   try {
     const res = await fetch(`${baseUrl}/developer/v1/profile`, {
-      headers: { "X-API-Key": apiKey },
+      headers: { "X-API-Key": apiKey, [MIND_CLIENT_HEADER]: MIND_CLIENT },
     });
     if (res.ok) {
       return { valid: true };

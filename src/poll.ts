@@ -37,6 +37,7 @@
 import * as fs from "fs";
 import * as os from "os";
 import * as path from "path";
+import { MIND_CLIENT, MIND_CLIENT_HEADER } from "./client-id.js";
 
 /** Same default the stdio MCP server (cli.ts) uses. */
 export const DEFAULT_BASE_URL = "https://www.m-i-n-d.ai";
@@ -269,7 +270,11 @@ export async function runPoll(opts: PollOptions): Promise<number> {
   let notFound = 0;
 
   async function get(pathAndQuery: string): Promise<any> {
-    const headers: Record<string, string> = { "X-API-Key": apiKey, Accept: "application/json" };
+    const headers: Record<string, string> = {
+      "X-API-Key": apiKey,
+      Accept: "application/json",
+      [MIND_CLIENT_HEADER]: MIND_CLIENT,
+    };
     if (opts.bot) headers["X-MIND-Bot"] = opts.bot;
     const label = pathAndQuery.split("?")[0].replace(sid, ":session");
     const res = await fetch(`${baseUrl}${pathAndQuery}`, {
