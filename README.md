@@ -609,6 +609,7 @@ Returns a JWT + permanent API key. Your app stores the API key and uses it for a
 |----------|----------|---------|-------------|
 | `MIND_API_KEY` | Yes | — | Your MIND Developer API key |
 | `MIND_BASE_URL` | No | `https://www.m-i-n-d.ai` | MIND API base URL |
+| `MIND_ACCOUNT` | No | (your own MIND) | Work in a MIND shared with you, e.g. `atlas_adjustments`. Uses your own key; MIND checks your grant (Settings > Accounts), records you as the actor, and keeps viewer grants read-only. Run one server per MIND to use several side by side. Hosted equivalent: `https://www.m-i-n-d.ai/mcp/@<username>`. |
 
 ## Programmatic Usage
 

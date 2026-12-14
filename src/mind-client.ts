@@ -8,6 +8,12 @@
 import { edgeFallbackFetch } from "./edge-fallback.js";
 import { MIND_CLIENT, MIND_CLIENT_HEADER } from "./client-id.js";
 
+
+/** MIND_ACCOUNT env (`atlas_adjustments` or `@atlas_adjustments`), or "" when unset. */
+export function mindAccount(): string {
+  return (process.env.MIND_ACCOUNT || "").trim().replace(/^@/, "");
+}
+
 export interface MindClientConfig {
   baseUrl: string;
   apiKey: string;
@@ -649,6 +655,13 @@ export class MindClient {
     const bot = (process.env.MIND_BOT || "").trim();
     if (bot) {
       headers["X-MIND-Bot"] = bot;
+    }
+    // Multi-MIND: MIND_ACCOUNT=<username> runs every call in a MIND shared with the
+    // key's owner (a mind_owners grant). Your own key, never a shared tenant key;
+    // the server checks the grant and records you as the actor.
+    const account = mindAccount();
+    if (account) {
+      headers["X-MIND-Account"] = account;
     }
 
     // Retries a web-edge HTML 403/429/503 (Cloudflare managed rules on plain-text bodies that look

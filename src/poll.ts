@@ -222,6 +222,8 @@ export interface PollOptions {
   /** Diagnostics. Goes to stderr. Never receives the key. */
   log: (msg: string) => void;
   signal?: AbortSignal;
+  /** Shared MIND header, mirrors MindClient's MIND_ACCOUNT. */
+  account?: string;
   /** Bot workspace header, mirrors MindClient's MIND_BOT. */
   bot?: string;
 }
@@ -276,6 +278,7 @@ export async function runPoll(opts: PollOptions): Promise<number> {
       [MIND_CLIENT_HEADER]: MIND_CLIENT,
     };
     if (opts.bot) headers["X-MIND-Bot"] = opts.bot;
+    if (opts.account) headers["X-MIND-Account"] = opts.account;
     const label = pathAndQuery.split("?")[0].replace(sid, ":session");
     const res = await fetch(`${baseUrl}${pathAndQuery}`, {
       headers,
@@ -461,6 +464,7 @@ export async function pollMain(argv: string[]): Promise<number> {
     intervalSec: interval,
     ppid: args.ppid,
     bot: (process.env.MIND_BOT || "").trim() || undefined,
+    account: (process.env.MIND_ACCOUNT || "").trim().replace(/^@/, "") || undefined,
     out: (line) => {
       process.stdout.write(line + "\n");
     },

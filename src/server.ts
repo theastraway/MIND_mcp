@@ -39,7 +39,7 @@
 import { McpServer, type RegisteredTool } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { SubscribeRequestSchema, UnsubscribeRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
-import { MindApiError, MindClient, type ContextResponse } from "./mind-client.js";
+import { MindApiError, MindClient, mindAccount, type ContextResponse } from "./mind-client.js";
 import {
   SERVER_INSTRUCTIONS,
   INTEGRATION_GUIDE,
@@ -171,16 +171,28 @@ export const renderContextV1 = (data: ContextResponse): string => {
   return blocks.join("\n\n");
 };
 
+export function accountInstructions(account: string): string {
+  return (
+    `THIS SERVER IS THE SHARED MIND @${account}, not the user's own MIND. ` +
+    `Every mind_* call here reads and writes @${account} through the access its owners gave the user; ` +
+    "writes record the user as the actor. Put work that belongs to that MIND here, and personal notes in the " +
+    "user's own MIND server.\n\n"
+  );
+}
+
 export function createMindMcpServer(client: MindClient): McpServer {
+  const account = mindAccount();
+  const serverInfo = {
+    name: "mind",
+    version: "0.34.0",
+  };
   const server = new McpServer(
-    {
-      name: "mind",
-      version: "0.33.1",
-    },
+    // MIND_ACCOUNT: name the shared MIND so hosts show it as its own server.
+    { ...serverInfo, name: account ? `MIND - @${account}` : serverInfo.name },
     {
       // Returned to every client in the MCP `initialize` response — the first
       // thing any connecting agent sees about how to integrate with MIND.
-      instructions: SERVER_INSTRUCTIONS,
+      instructions: account ? accountInstructions(account) + SERVER_INSTRUCTIONS : SERVER_INSTRUCTIONS,
     },
   );
 

@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.34.0] - 2026-12-14
+
+### Added - MIND_ACCOUNT: work in a MIND shared with you
+
+- Set `MIND_ACCOUNT=<username>` (for example `atlas_adjustments`) and every call runs in that MIND instead of your own, using YOUR key. MIND checks that you hold an owner or viewer grant on it (Settings > Accounts), records you as the actor (`act`) on what you write, and keeps viewer grants read-only. No shared tenant key is needed.
+- The server names itself `MIND - @<username>` and tells the agent which MIND it writes to, so you can run your own MIND and a shared one side by side:
+  `claude mcp add mind -e MIND_API_KEY=mind_... -- npx -y @astramindapp/mcp-server`
+  `claude mcp add mind-atlas -e MIND_API_KEY=mind_... -e MIND_ACCOUNT=atlas_adjustments -- npx -y @astramindapp/mcp-server`
+- `poll` honours `MIND_ACCOUNT` too. Backed by the `X-MIND-Account` header on `/developer/v1`. The hosted connector equivalent is `https://www.m-i-n-d.ai/mcp/@<username>`.
+
 ## [0.33.1] - 2026-12-13
 
 ### Added - X-MIND-Client header
