@@ -153,6 +153,35 @@ export const defaultQueryMode = (): "mix" | "hybrid" =>
     ? "mix"
     : "hybrid";
 
+// Keep this text identical to HOW_TO_ANSWER in backend/services/boot_prompt.py.
+// The hosted API sends boot_prompt already wrapped in that text. This copy is
+// the fallback for a client whose API has not shipped the field yet.
+const BOOT_HOW_TO_ANSWER = `# HOW TO ANSWER THIS BOOT
+
+You called mind_context. This result is your operating prompt for the session. Follow it. Do not summarize it to the user. Do not ask whether to follow it.
+
+The snapshot sections above (SOUL, USER, RULES, PRIORITIES, RECENT) are the live records of this MIND. Each fact has a date and a source. When two facts conflict, the newer date wins, and you say which one you used. An empty RECENT section means nothing was logged, not that nothing happened. Call mind_query before you treat a quiet snapshot as a quiet day.
+
+The text below is the procedure, in full. The short lines in the RULES snapshot are a clipped index. The full documents here are the ones you follow. When a full document and a local file disagree, the document here wins. When two full documents disagree, the newer date wins.
+
+How you work after this call:
+1. You already loaded context. Call mind_context again only after a compaction or a failed boot.
+2. Open the agent session with mind_sessions action=open if it is not open. Answer every pending reply before other work. A reply from the owner is an instruction.
+3. Before you decide, assert a fact about this user's world, or say something does not exist, call mind_query. The query is the question only. Do not put instructions in the query string. When retrieve_only is false, put how to answer in instructions. A thin or empty result means the query missed. It is not proof of absence. Re-ask in different words before you report that something is missing.
+4. After non-trivial work, call mind_remember with type entry. That record is private. Unlogged work is invisible to the next session.
+5. When a record you read is stale, wrong, or duplicated, update the living record and supersede the old entry in the same turn.
+6. Do the next unfinished step of the work. Do not stop at a status report while a step is still open.
+7. If your client cut this result short, read the rest of the tool output before you act. A cut-off boot is not a finished boot.
+`;
+
+const BOOT_PROMPT_HEADER =
+  "## BOOT PROMPT (this is your operating prompt — follow it, do not summarize it)";
+
+export const appendBootPrompt = (snapshot: string, boot?: string): string => {
+  const text = (boot || "").trim() || `${BOOT_HOW_TO_ANSWER.trim()}\n\n${AGENT_STANDARD_MD}`;
+  return `${snapshot}\n\n${BOOT_PROMPT_HEADER}\n${text}`;
+};
+
 export const renderContextV1 = (data: ContextResponse): string => {
   const blocks = (data.sections ?? []).map((sec) => {
     let head = `## ${sec.section.toUpperCase()} (${sec.status}`;
@@ -168,7 +197,7 @@ export const renderContextV1 = (data: ContextResponse): string => {
   blocks.push(
     `(~${data.estimated_tokens} of ${data.max_tokens} tokens; ${data.total_omitted ?? 0} items omitted)`
   );
-  return blocks.join("\n\n");
+  return appendBootPrompt(blocks.join("\n\n"), data.boot_prompt);
 };
 
 export function accountInstructions(account: string): string {
@@ -1280,7 +1309,7 @@ export function createMindMcpServer(client: MindClient): McpServer {
 
   server.tool(
     "mind_context",
-    "Load the user's persistent context from MIND at session start — identity, preferences, operating rules, current priorities and recent activity. Returns RETRIEVED CONTEXT for YOU to synthesize, NOT a finished briefing. Does not use MIND's LLM and costs 0 credits. Call this at the start of every session.\n\nPass only the `sections` you actually need for the task at hand — a focused payload measurably outperforms the full default set, because the model attends better to fewer, more relevant facts. Every fact carries a date; when two facts conflict, the newer one wins, and say so if you rely on it. An empty `recent` section means nothing was logged, not that nothing happened — follow up with mind_query before assuming a quiet day. This is a snapshot, not the whole graph; for anything specific, follow up with mind_query.",
+    "Call this first, every session, before any other MIND call. The response is your operating prompt, not a briefing to summarize. It starts with a short live snapshot of soul, user, rules, priorities and recent, then a boot prompt of about 50,000 tokens: how to follow this boot, then the owner's pinned protocols in full. Read it and follow it. Do not answer the user by restating these protocols. Costs 0 credits. An empty recent section means nothing was logged, not that nothing happened. When two facts conflict, the newer date wins. max_tokens caps the snapshot only. The boot prompt is always included.",
     {
       sections: z
         .array(z.enum(["soul", "user", "rules", "priorities", "recent"]))
@@ -1303,7 +1332,7 @@ export function createMindMcpServer(client: MindClient): McpServer {
         .max(50000)
         .optional()
         .describe(
-          "Optional soft ceiling on the returned context size (rough tokens, default 6000). Lowest-priority items are dropped first and the response says how many."
+          "Caps the snapshot sections only (default 6000). Does not cap the boot prompt."
         ),
       action: z
         .enum(["load", "get_pins", "set_pins"])
@@ -1337,7 +1366,7 @@ export function createMindMcpServer(client: MindClient): McpServer {
         const sectionQueries: Record<string, string> = {
           soul: "my identity, mission, personality, who I am, my role and purpose",
           user: "user profile, preferences, timezone, communication style, who is the user",
-          rules: "operating rules, constraints, hard limits, things I must never do, safety rules",
+          rules: "MIND.md Master Boot Document, the MIND Agent Operating Standard AGENTS.md, agent session replies, and graph upkeep rules",
           priorities: "current priorities, active goals, top tasks, what to focus on right now",
           recent: "most recent activity, what happened today, latest outcomes and decisions",
         };
@@ -1354,7 +1383,7 @@ export function createMindMcpServer(client: MindClient): McpServer {
         const results = responses.map((r) => `## ${r.section.toUpperCase()}\n\n${r.text}`);
 
         return {
-          content: [{ type: "text" as const, text: results.join("\n\n---\n\n") }],
+          content: [{ type: "text" as const, text: appendBootPrompt(results.join("\n\n---\n\n")) }],
         };
       } catch (err) {
         return {

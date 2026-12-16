@@ -66,6 +66,20 @@ test("flag on calls /v1/context with for_task and max_tokens and renders dated i
   expect(text).toContain("## RECENT (ok, 1 omitted for budget)");
   expect(text).toContain("- Shipped the weekly report [2026-09-27, entry:abc]");
   expect(text).toContain("~420 of 3000 tokens");
+  expect(text).toContain("HOW TO ANSWER THIS BOOT");
+  expect(text.indexOf("~420 of 3000 tokens")).toBeLessThan(text.indexOf("HOW TO ANSWER THIS BOOT"));
+});
+
+test("a boot_prompt from the API is the operating prompt, not a second copy of the standard", async () => {
+  process.env.MIND_CONTEXT_V1 = "1";
+  const stub = stubClient();
+  stub.context = async (req) => {
+    stub.calls.push(["context", req]);
+    return { ...V1, boot_prompt: "PINNED-RULES-BODY" };
+  };
+  const text = await callContext(stub, { sections: ["recent"] });
+  expect(text).toContain("PINNED-RULES-BODY");
+  expect(text).not.toContain("# AGENTS.md — The MIND Agent Operating Standard");
 });
 
 test("mind_context advertises optional for_task and max_tokens", async () => {

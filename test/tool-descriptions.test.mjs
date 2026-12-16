@@ -68,22 +68,19 @@ test("mind_query description teaches how to ask, how to pick a mode, and how to 
   }
 });
 
-test("mind_context description sets retrieved-context, focused-payload, and empty-recent expectations", async () => {
+test("mind_context description tells the model the response is the operating prompt", async () => {
   const client = await connect();
   try {
     const descriptions = await descriptionsByName(client);
     const desc = descriptions.get("mind_context");
     expect(desc, "mind_context tool must be registered").toBeTruthy();
 
-    // Retrieved context, not a finished briefing.
-    expect(desc).toMatch(/RETRIEVED CONTEXT/);
-    expect(desc).toMatch(/not a finished briefing/i);
-    // A focused payload beats a full one.
-    expect(desc).toMatch(/focused payload measurably outperforms the full/i);
-    // Dates carry facts; the newer fact wins on conflict.
-    expect(desc).toMatch(/newer one wins/i);
-    // An empty recent section means nothing was logged, not nothing happened.
-    expect(desc).toMatch(/empty `recent` section means nothing was logged, not that nothing happened/i);
+    expect(desc).toMatch(/operating prompt/i);
+    expect(desc).toMatch(/about 50,000 tokens/);
+    expect(desc).toMatch(/follow it/i);
+    expect(desc).toMatch(/newer date wins/i);
+    expect(desc).toMatch(/empty recent section means nothing was logged, not that nothing happened/i);
+    expect(desc).not.toMatch(/focused payload measurably outperforms/i);
   } finally {
     await client.close();
   }

@@ -70,6 +70,9 @@ export interface ContextResponse {
   max_tokens: number;
   estimated_tokens: number;
   total_omitted?: number;
+  /** Operating prompt: how to follow the boot, then the pinned protocols in full. Outside max_tokens. */
+  boot_prompt?: string;
+  boot_tokens?: number;
 }
 
 export interface DocumentCreateRequest {
