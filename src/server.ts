@@ -8012,18 +8012,28 @@ export function createMindMcpServer(client: MindClient): McpServer {
   // backend/routes/public_mind_mcp_routes.py (/developer/v1/featured-minds).
   server.tool(
     "mind_featured",
-    "Discover and query featured and public MINDs, the knowledge bases other people publish on MIND (for example GTA 6 MIND, username gta_6_mind_fe3946), without connecting another MCP server. Actions: list (default; featured MINDs then every public MIND, each with username, display name, tagline, avatar and its own MCP URL; optional q filter, limit), ask (username + question: that MIND answers from its own documents through its public chat and cites sources with URLs; 20 per minute), search (username + query: matching passages with titles and source URLs, no LLM, 20 per minute; optional limit up to 20). Read-only. A private MIND answers 'not a public MIND'. Use mind_query for your own MIND.",
+    "Discover and query featured and public MINDs, the knowledge bases other people publish on MIND (for example GTA 6 MIND, username gta_6_mind_fe3946), without connecting another MCP server. Actions: list (default; featured MINDs then every public MIND, each with username, display name, tagline, avatar and its own MCP URL; optional q filter, limit), ask (username + question: that MIND answers from its own documents through its public chat and cites sources with URLs; 20 per minute), search (username + query: matching passages with titles and source URLs, no LLM, 20 per minute; optional limit up to 20). favorites (the public MINDs you follow as Favorite MINDs, each with username, label, your focus, cadence and last sync; your MIND saves what is new in each into the folder 'Favorite MINDs', so mind_query finds it, and ask queries one live). save (username + question, optional answer and sources: copies that MIND's answer in full with its source links into your own MIND, folder 'Public MIND answers/<MIND name>'; without an answer it asks the MIND first). Only save writes, and only to your own MIND. A private MIND answers 'not a public MIND'. Use mind_query for your own MIND.",
     {
       action: z
-        .enum(["list", "ask", "search"])
+        .enum(["list", "ask", "search", "favorites", "save"])
         .optional()
         .default("list")
-        .describe("list (default), ask or search."),
+        .describe("list (default), ask, search, favorites or save."),
       username: z
         .string()
         .optional()
         .describe("The public MIND's username (from list), '@username' or its /m/{username} URL — required for ask and search."),
-      question: z.string().max(2000).optional().describe("The question to ask — required for ask."),
+      question: z.string().max(2000).optional().describe("The question to ask — required for ask and save."),
+      answer: z
+        .string()
+        .max(60000)
+        .optional()
+        .describe("save: the answer to keep (from an earlier ask). Omit to have the MIND answer now."),
+      sources: z
+        .array(z.object({ title: z.string().optional(), url: z.string().optional() }))
+        .max(20)
+        .optional()
+        .describe("save: the answer's sources, as returned by ask."),
       query: z.string().max(1000).optional().describe("Search text — required for search."),
       q: z.string().optional().describe("Filter for list: matches username, display name or tagline."),
       limit: z
@@ -8044,6 +8054,9 @@ export function createMindMcpServer(client: MindClient): McpServer {
         switch (action) {
           case "list":
             return ok(await client.call("GET", "/developer/v1/featured-minds", args, [], ["q", "limit"]));
+          case "favorites":
+            // The caller's Favorite MINDs (backend/services/favorite_minds.py).
+            return ok(await client.call("GET", "/developer/v1/favorite-minds", {}, [], []));
           case "ask": {
             if (!username) return err("Error: username required for ask. Call mind_featured list to find one.");
             const question = String(args.question ?? args.query ?? "").trim();
@@ -8059,6 +8072,21 @@ export function createMindMcpServer(client: MindClient): McpServer {
             const limit = args.limit === undefined ? undefined : Math.min(20, args.limit);
             return ok(
               await client.call("POST", "/developer/v1/featured-minds/{username}/search", { username, query, limit }, ["username"], [], ["query", "limit"])
+            );
+          }
+          case "save": {
+            if (!username) return err("Error: username required for save. Call mind_featured list to find one.");
+            const question = String(args.question ?? args.query ?? "").trim();
+            if (!question) return err("Error: question required for save.");
+            return ok(
+              await client.call(
+                "POST",
+                "/developer/v1/public-minds/{username}/save-answer",
+                { username, question, answer: args.answer, sources: args.sources },
+                ["username"],
+                [],
+                ["question", "answer", "sources"]
+              )
             );
           }
           default: {

@@ -60,9 +60,10 @@ export const TOOL_ANNOTATIONS: Record<string, ToolAnnotations> = {
   mind_folder_suggest: read("Suggest a folder"),
   mind_share: write("Share documents", { destructive: true }),
   mind_featured: {
-    // Reads other people's public MINDs: read-only, but an open world.
+    // Reads other people's public MINDs (an open world); `save` writes an
+    // answer into the caller's own MIND, so it is not read-only.
     title: "Ask featured and public MINDs",
-    readOnlyHint: true,
+    readOnlyHint: false,
     destructiveHint: false,
     idempotentHint: false,
     openWorldHint: true,

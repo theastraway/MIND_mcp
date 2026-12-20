@@ -100,10 +100,47 @@ test("a private MIND surfaces the backend's 'not a public MIND'", async () => {
   await c.close();
 });
 
-test("annotations: read-only, open world", async () => {
+test("favorites lists your Favorite MINDs; save copies an answer into your MIND", async () => {
+  const { client, calls } = makeClient();
+  const c = await connect(client);
+  await call(c, { action: "favorites" });
+  await call(c, {
+    action: "save",
+    username: "@wine_mind_2946a9",
+    question: "best Barolo vintages",
+    answer: "2016 and 2019.",
+    sources: [{ title: "Vintage chart", url: "https://example.com/v" }],
+  });
+  await call(c, { action: "save", username: "wine_mind_2946a9", question: "what is new" });
+  const r = await call(c, { action: "save", username: "wine_mind_2946a9" });
+  expect(r.isError).toBe(true);
+  expect(textOf(r)).toContain("question required for save");
+  expect(calls).toEqual([
+    { method: "GET", path: "/developer/v1/favorite-minds", body: undefined, query: undefined },
+    {
+      method: "POST",
+      path: "/developer/v1/public-minds/wine_mind_2946a9/save-answer",
+      body: {
+        question: "best Barolo vintages",
+        answer: "2016 and 2019.",
+        sources: [{ title: "Vintage chart", url: "https://example.com/v" }],
+      },
+      query: undefined,
+    },
+    {
+      method: "POST",
+      path: "/developer/v1/public-minds/wine_mind_2946a9/save-answer",
+      body: { question: "what is new" },
+      query: undefined,
+    },
+  ]);
+  await c.close();
+});
+
+test("annotations: not destructive, open world; save writes to your own MIND so not read-only", async () => {
   const { client } = makeClient();
   const c = await connect(client);
   const tool = (await c.listTools()).tools.find((t) => t.name === "mind_featured");
-  expect(tool.annotations).toMatchObject({ readOnlyHint: true, destructiveHint: false, openWorldHint: true });
+  expect(tool.annotations).toMatchObject({ readOnlyHint: false, destructiveHint: false, openWorldHint: true });
   await c.close();
 });
