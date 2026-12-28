@@ -2196,6 +2196,70 @@ something useless has failed. The rules exist to make the useful thing trustwort
 substitute for it.*
 `;
 
+// ─── blendit prompt ────────────────────────────────────────
+// Body of the `blendit` MCP prompt (server.ts). BlendIt is the free,
+// open-source 3D camera blockout and previz editor for AI video
+// (github.com/theastraway/blendit). The long-form guide with the same facts
+// is the MIND Prompts guide backend/data/prompt_library/guides/blendit.md
+// (m-i-n-d.ai/#/prompts/blendit); keep the two in step.
+export const BLENDIT_PROMPT_BODY = `Run BlendIt: a free, open-source (Apache-2.0) 3D camera blockout and previz editor for AI video, by MIND. Source: https://github.com/theastraway/blendit. Guide: https://m-i-n-d.ai/#/prompts/blendit.
+
+It turns a transcript, script, reference video or one-line-per-shot story sheet into a grey-box 3D scene with real camera paths, then exports what a video model needs: a timed prompt, a shot sheet, a key-frame sheet, a storyboard and a blockout MP4 to use as Video1 for HappyWan (or Seedance). Everything runs locally at 127.0.0.1; no account, no cloud.
+
+**1. Install (Node.js 20+).**
+- \`git clone https://github.com/theastraway/blendit.git && cd blendit && npm i\` (current version: beats, re-edit, sims, edit stage).
+- Or the v0.1.0 zip from https://github.com/theastraway/blendit/releases (editor and CLI only, no beats).
+- \`npm start\` builds the editor and starts the local helper; open http://127.0.0.1:5830. \`npm run dev\` is the same with hot reload.
+- Optional tools, found automatically: FFmpeg (MP4 export, cuts; FFMPEG_PATH), Google Chrome or Chromium (headless renders from the CLI; CHROME_PATH), Blender 4+ (the .blend export, sims, the edit stage; BLENDER_PATH; 5.2+ for the free add-on pack), faster-whisper or whisper.cpp (local transcription), a Kie.ai key (paid HappyWan, off by default: KIE_API_KEY plus BLENDIT_SEND=1).
+- For Claude Code, also copy skills/camera-control/ from the repo into ~/.claude/skills/.
+
+**2. What works with NO Blender.** The web editor (scene, 26 camera templates, 9 speed ramps, timeline, conflict/framing/pacing checks, grey/sketch/depth looks), beats, the storyboard PNG, key-frame and stills sheets, the blockout MP4 and per-beat clips (headless Chrome + FFmpeg), the timed prompt and shot sheet, \`render --real\` (per-beat HappyWan via Kie) and \`reedit --beat ... --no-edit\`. So beats -> storyboard -> render -> HappyWan needs only Node, Chrome and FFmpeg.
+**Needs Blender:** \`blender --blend\` (the .py script is still written without it), sims baked into the .blend (sand, snow, jello, mud, water, fracture, cloth), \`edit\` (the Blender VSE edit.blend), \`reedit --vse\`, \`addons install/check\`, \`track --blend\`. If Blender is missing, say so and stay on the no-Blender path; do not install it unasked.
+
+**3. The loop: beats -> storyboard -> render -> HappyWan -> edit.** Run from the repo root (\`node tools/blendit.mjs <command>\`):
+- \`beats talk.srt --build projects/talk\` (also .vtt, Whisper JSON, plain text, or a video; \`--video ref.mp4\` snaps beats to its cuts; \`--sheet base.sheet.json\` keeps a scene). One idea per beat, 1.6-7 s, each with an intent (hook, setup, explain, action, reveal, turn, question, payoff, cta) that picks the camera.
+- \`beat <project.json> --id b02 --what "what the viewer sees"\` per beat; fix an intent with \`--intent reveal\` then \`redesign <project.json>\`.
+- \`render <project.json> --storyboard\` (two stills per beat). Show it to the user. Do NOT render video until the storyboard is approved; record change requests with \`beat --note\`, approve with \`beat --approve\`.
+- \`render <project.json> --beats\`: one blockout clip per beat, re-renders only beats that changed.
+- \`render <project.json> --real\`: plan and per-beat credit estimate only, sends nothing. Paid send: \`BLENDIT_SEND=1 node tools/blendit.mjs render <project.json> --real --yes --max-usd 5 --res 1080P\` (one happywan/video-prime edit task per beat, previous beat's last frame as Image1 for continuity, never re-bills an unchanged beat). Only send after the user says go, and send at 1080P.
+- \`edit projects/talk --music song.mp3 --bpm auto\` (needs Blender) builds the cut; \`edit --pull\` reads trims back; \`edit --export\` writes edit/final.mp4.
+- \`reedit projects/talk --beat b03 --note "tighter on her"\` re-does only that beat (redesign, re-render, re-send, swap) with a sha256 report; \`reedit --undo\` is free.
+
+**4. From a story sheet.** \`build my.sheet.json\` (copy examples/rooftop-runner.sheet.json), \`check <project.json>\` (exit 1 on errors), \`apply <project.json> --shot 2 --preset dive --subject car --speed hang-time\`, \`prompt <project.json>\`, \`render <project.json> --out x.mp4\`, \`presets\` (every template and ramp), \`cost 15 --res 1080P --prime\`.
+
+**Rules.** Nothing here spends money except \`render --real\`/\`reedit\` with BLENDIT_SEND=1 and --yes; always show the cost first. Never print the Kie key. Keep props life-size. Keep cuts on beat boundaries (\`check\` flags any cut more than 0.15 s off a beat). Save the finished storyboard, prompt and outcome to MIND with mind_remember (PRIVATE).`;
+
+// ─── mind-skills-index prompt + mind://skills resource ─────
+// What MIND offers a connected agent beyond the mind_* tools: the prompt
+// library, the public and featured MINDs, and the skills. Points at the
+// LIVE calls (mind_featured, /prompt-library) instead of hardcoding lists
+// that go stale.
+export const MIND_SKILLS_INDEX_BODY = `# MIND skills and knowledge index
+
+Everything a MIND-connected agent can draw on beyond the mind_* tools. Use the live calls below; never answer from a remembered list.
+
+## 1. MIND Prompts (the prompt library)
+Proven prompts and full guides for video, image, motion graphics, 3D, Blender and HappyWan, each credited. Browse at https://m-i-n-d.ai/#/prompts; one item is https://m-i-n-d.ai/#/prompts/<slug>.
+- Collections: \`mind\` (MIND / Astra AI guides and templates, e.g. blendit, identity-flash, lion-multi-movement, happywan-x-blender, happywan-shot-list-template), \`happywan\` (the official HappyWan prompts), \`opus-5-5-videos\` (credited Opus 5.5 video prompts).
+- Search it over REST with the same MIND API key: \`GET https://mindapp.onrender.com/prompt-library\` (header \`X-API-Key: mind_...\`) returns every item's slug, title, summary, category, model and tags; filter those yourself. \`GET https://mindapp.onrender.com/prompt-library/<slug>\` returns the full prompt and guide body. \`/prompt-library/stats\` (no key) gives the counts.
+- Before writing a prompt for a video, image or 3D model, start from the closest library item and adapt it, rather than writing from scratch.
+
+## 2. Public and featured MINDs (knowledge bases)
+Other people's published MINDs, queryable without connecting another server.
+- \`mind_featured action=list\` (optional \`q\`, \`limit\`): featured MINDs first, then every public MIND, each with username, tagline and its own MCP URL. REST: \`GET /developer/v1/featured-minds\`.
+- \`mind_featured action=ask username=<u> question=...\`: that MIND answers from its own documents with cited source URLs. \`action=search\` returns passages without an LLM. \`action=save\` copies an answer into the user's own MIND. 20 calls per minute each.
+- A public MIND's page is https://m-i-n-d.ai/#/m/<username>.
+
+## 3. Skills
+Skills are how-to packages an agent runs; MIND ships these:
+- **mind**: the MIND operating discipline (session protocol, memory hygiene, the full tool map). \`npx skills add theastraway/MIND\`, or the \`adopt-agent-standard\` prompt / \`mind://agent-standard\` resource.
+- **blendit**: BlendIt, the free open-source 3D camera blockout and previz editor for AI video (beats -> storyboard -> blockout render -> HappyWan -> edit; Blender optional). Get the full run-book with this server's \`blendit\` prompt; source https://github.com/theastraway/blendit; guide https://m-i-n-d.ai/#/prompts/blendit. Built into Daebot as the \`blendit\` skill.
+- **MIND Prompts guides**: every \`kind: guide\` item in the prompt library (section 1) is a step-by-step skill with its prompts, e.g. identity-flash (logo slot-machine reel, with flash.py), lion-multi-movement, happywan-x-blender.
+- **Server prompts**: \`sync-local-docs-to-mind\`, \`sync-agent-session\`, \`resume-agent-session\`, \`mind-sync-heartbeat\`, \`adopt-agent-standard\`, \`blendit\`, \`mind-skills-index\` (this index).
+- **Daebot** (https://daebot.live, a public agent with MIND built in) bundles 100+ skills, BlendIt included; its list is agent/skills/README.md in https://github.com/theastraway/daebot.
+
+When a user asks "what can MIND do", "which prompts or skills do you have" or "is there a MIND about X", answer from these live calls.`;
+
 export const SERVER_INSTRUCTIONS = `MIND is the persistent memory and knowledge-graph layer for AI agents — identity, memories, decisions, tasks, contacts, and emotional context that survive across every session, every tool, and every agent.
 
 ═══ HOW TO INTEGRATE — pick the path for your runtime ═══
@@ -2249,6 +2313,12 @@ LAW ZERO — read it as two separate rulings, never merged into one:
 These are independent rulings. MIND does not outrank the owner; it is where your claims get their evidence.
 
 This is a compressed pointer, not the standard itself. Read the full binding text — gates, the sense catalog, the memory contract, the self-update protocol — at the resource \`mind://agent-standard\` (or the \`adopt-agent-standard\` prompt if your client has no resource reader) before you act on behalf of an owner for the first time — and then file it into MIND, per STANDARD RESIDENCY above.
+
+═══ SKILLS, PROMPTS AND PUBLIC MINDS ═══
+MIND ships more than tools. Read the \`mind-skills-index\` prompt (or the resource \`mind://skills\`) for the full index. In short:
+• MIND Prompts: proven, credited prompts and step-by-step guides for video, image, 3D and HappyWan at https://m-i-n-d.ai/#/prompts (searchable over REST at /prompt-library with your MIND key). Start any media prompt from the closest one.
+• Public and featured MINDs: \`mind_featured\` list / ask / search, live, with cited sources.
+• Skills: mind (the operating discipline), blendit (BlendIt, the free 3D camera blockout and previz editor for AI video: beats, storyboard, blockout MP4, per-beat HappyWan; Blender optional; run-book in the \`blendit\` prompt), and every MIND Prompts guide.
 
 ═══ TOOL MAP — 49 tools ═══
 MEMORY      mind_query (semantic search) · mind_remember (store / list / delete) · mind_context (load identity + rules) · mind_folders (organize documents) · mind_folder_routes / mind_folder_suggest (routing) · mind_share (document share links)

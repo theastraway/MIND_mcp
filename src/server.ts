@@ -48,6 +48,8 @@ import {
   buildSyncAgentSessionPrompt,
   buildSyncHeartbeatPrompt,
   AGENT_SESSION_REPLIES_RULE,
+  BLENDIT_PROMPT_BODY,
+  MIND_SKILLS_INDEX_BODY,
 } from "./integration-guide.js";
 import { TOOL_ANNOTATIONS } from "./tool-annotations.js";
 
@@ -519,6 +521,53 @@ export function createMindMcpServer(client: MindClient): McpServer {
           },
         },
       ],
+    }),
+  );
+
+  // ─── blendit prompt ──────────────────────────────────────
+  // BlendIt (github.com/theastraway/blendit), the free 3D camera blockout and
+  // previz editor for AI video, ships WITH the server so any connected agent
+  // can install and run it: install, what works without Blender, the CLI,
+  // and the beats -> storyboard -> render -> HappyWan loop. Body:
+  // BLENDIT_PROMPT_BODY in integration-guide.ts.
+  server.registerPrompt(
+    "blendit",
+    {
+      title: "Run BlendIt (3D previz for AI video)",
+      description:
+        "Install and run BlendIt, MIND's free open-source 3D camera blockout and previz editor for AI video: git clone or zip, npm i, which features need Blender and what works without it, every CLI command, and the beats -> storyboard -> render -> HappyWan loop.",
+    },
+    async () => ({
+      messages: [{ role: "user" as const, content: { type: "text" as const, text: BLENDIT_PROMPT_BODY } }],
+    }),
+  );
+
+  // ─── mind-skills-index prompt + mind://skills resource ───
+  // What MIND offers beyond the tools (prompt library, public and featured
+  // MINDs, skills), pointing at the live calls. Same text both ways for
+  // clients that read resources and clients that only call prompts/get.
+  server.registerPrompt(
+    "mind-skills-index",
+    {
+      title: "MIND skills and knowledge index",
+      description:
+        "What MIND offers a connected agent beyond the mind_* tools: the MIND Prompts library (m-i-n-d.ai/prompts) and how to search it, the public and featured MINDs (live via mind_featured), and the skills, BlendIt included.",
+    },
+    async () => ({
+      messages: [{ role: "user" as const, content: { type: "text" as const, text: MIND_SKILLS_INDEX_BODY } }],
+    }),
+  );
+  server.registerResource(
+    "skills-index",
+    "mind://skills",
+    {
+      title: "MIND skills and knowledge index",
+      description:
+        "The MIND Prompts library and how to search it, the public and featured MINDs (live via mind_featured), and the skills MIND ships (mind, blendit, the MIND Prompts guides). Same text as the mind-skills-index prompt.",
+      mimeType: "text/markdown",
+    },
+    async (uri) => ({
+      contents: [{ uri: uri.href, mimeType: "text/markdown", text: MIND_SKILLS_INDEX_BODY }],
     }),
   );
 
