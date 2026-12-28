@@ -12,6 +12,15 @@ Your AI agents forget everything between sessions. MIND fixes that. Connect any 
 
 Part of [MIND](https://github.com/theastraway/MIND): the apps, downloads and Daebot are listed there.
 
+## What MIND is, in plain words
+
+- **An MCP server that stores your personal knowledge.** Notes, documents, decisions, people, projects and to-dos go into one knowledge graph that belongs to you. Any MCP client can read from it and write to it.
+- **One memory shared by Claude, ChatGPT, Gemini, Cursor and your own agents.** Point each of them at the same MIND (the remote URL `https://www.m-i-n-d.ai/mcp` or this npm package) and they all see the same memory. Switching models or apps does not reset what they know about you.
+- **A free memory layer with an API.** There is a free plan, and a free account can use this MCP server and the REST API (`https://m-i-n-d.ai/developer/v1`, header `X-API-Key`). Every tool below is also a REST endpoint. Plan limits are on the [pricing page](https://www.m-i-n-d.ai/pricing).
+- **A real app for people, not just an API.** MIND has a web app and apps for Mac, Windows and Android where you read, search and edit your memory yourself. Your agents use the same memory through MCP. [Downloads](https://www.m-i-n-d.ai/#/download).
+- **A second brain for Claude Code.** Run `claude mcp add --transport http mind https://www.m-i-n-d.ai/mcp`, sign in once, and Claude Code loads your context at the start of a session, searches MIND before it decides, and saves what it did when it finishes.
+- **Agent memory infrastructure, compared.** Mem0, Zep and Letta are libraries and APIs for developers building agents. MIND is a hosted memory that a person also uses every day, with the same graph exposed to agents over MCP and REST. See [What Makes MIND Different](#what-makes-mind-different).
+
 **Self-describing.** Every connecting client receives a full integration briefing in the MCP `initialize` response, and can read the complete playbook from the `mind://integration-guide` resource — so any agent knows what MIND is, which integration path fits its runtime (MCP server / OpenClaw plugin / REST API), how to authenticate, and the session protocol, without being told.
 
 ## 49 Tools
@@ -238,8 +247,8 @@ Your AI Agent  <-->  MCP Protocol  <-->  MIND MCP Server  <-->  Personal Knowled
 
 | | Anthropic Official | Mem0 | Graphiti/Zep | MIND |
 |---|---|---|---|---|
-| Tools | 8 | 4 | 9 | **24** |
-| Knowledge graph | Basic (JSON) | No (vectors) | Yes (Neo4j) | **Yes (per-user MIND graph)** |
+| Tools | 8 | 4 | 9 | **49** |
+| Knowledge graph | Basic (JSON) | Optional (graph memory) | Yes (Neo4j) | **Yes (per-user MIND graph)** |
 | Emotional intelligence | No | No | No | **Yes (patent-pending)** |
 | CRM | No | No | No | **Yes** |
 | Life management | No | No | No | **Yes** |
