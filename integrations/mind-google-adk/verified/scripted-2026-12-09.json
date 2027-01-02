@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-10T02:58:31+00:00",
+  "model": "scripted",
+  "marker": "adk-1e286b63",
+  "expected_color": "azure",
+  "steps": [
+    {
+      "agent": "writer",
+      "calls": [
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "create",
+            "type": "entry",
+            "title": "ADK MIND check adk-1e286b63",
+            "content": "Test memory written by an ADK agent through MIND's MCP server. Marker adk-1e286b63. The favorite color for marker adk-1e286b63 is azure.",
+            "tags": [
+              "adk-mind-check"
+            ],
+            "source": "google-adk"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_remember",
+          "chars": 588,
+          "has_marker": true,
+          "is_error": false
+        }
+      ],
+      "final": "Saved to MIND."
+    },
+    {
+      "agent": "reader attempt 1",
+      "calls": [
+        {
+          "tool": "mind_query",
+          "args": {
+            "query": "favorite color for marker adk-1e286b63",
+            "retrieve_only": true
+          }
+        },
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "search",
+            "query": "adk-1e286b63",
+            "limit": 5
+          }
+        },
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "get",
+            "item_id": "644664ea-9f69-4273-aa20-e4feeba2d49f"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_query",
+          "chars": 32139,
+          "has_marker": false,
+          "is_error": false
+        },
+        {
+          "tool": "mind_remember",
+          "chars": 554,
+          "has_marker": true,
+          "is_error": false
+        },
+        {
+          "tool": "mind_remember",
+          "chars": 588,
+          "has_marker": true,
+          "is_error": false
+        }
+      ],
+      "final": "The favorite color for marker adk-1e286b63 is azure."
+    },
+    {
+      "agent": "cleaner",
+      "calls": [
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "delete",
+            "item_id": "644664ea-9f69-4273-aa20-e4feeba2d49f"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_remember",
+          "chars": 92,
+          "has_marker": false,
+          "is_error": false
+        }
+      ],
+      "final": "Deleted."
+    }
+  ],
+  "pass": true,
+  "reason": "reader recalled the right color from MIND"
+}

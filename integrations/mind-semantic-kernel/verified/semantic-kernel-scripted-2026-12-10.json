@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-10T04:46:41+00:00",
+  "model": "scripted",
+  "marker": "skmind-5095d30c",
+  "expected_color": "violet",
+  "steps": [
+    {
+      "agent": "writer",
+      "calls": [
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "create",
+            "type": "entry",
+            "title": "Semantic Kernel MIND check skmind-5095d30c",
+            "content": "Test memory written by a Semantic Kernel agent through MIND's MCP server. Marker skmind-5095d30c. The favorite color for marker skmind-5095d30c is violet.",
+            "tags": [
+              "sk-mind-check"
+            ],
+            "source": "semantic-kernel"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_remember",
+          "chars": 510,
+          "has_marker": true,
+          "is_error": false
+        }
+      ],
+      "final": "Saved to MIND."
+    },
+    {
+      "agent": "reader attempt 1",
+      "calls": [
+        {
+          "tool": "mind_query",
+          "args": {
+            "query": "favorite color for marker skmind-5095d30c",
+            "retrieve_only": true
+          }
+        },
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "search",
+            "query": "skmind-5095d30c",
+            "limit": 5
+          }
+        },
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "get",
+            "item_id": "65055ef4-beba-4126-ae7a-ebe586148329"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_query",
+          "chars": 34134,
+          "has_marker": false,
+          "is_error": false
+        },
+        {
+          "tool": "mind_remember",
+          "chars": 451,
+          "has_marker": true,
+          "is_error": false
+        },
+        {
+          "tool": "mind_remember",
+          "chars": 510,
+          "has_marker": true,
+          "is_error": false
+        }
+      ],
+      "final": "The favorite color for marker skmind-5095d30c is violet."
+    },
+    {
+      "agent": "cleanup (direct plugin call)",
+      "calls": [
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "delete",
+            "item_id": "65055ef4-beba-4126-ae7a-ebe586148329"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_remember",
+          "chars": 25,
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "pass": true,
+  "reason": "reader recalled the right color from MIND"
+}

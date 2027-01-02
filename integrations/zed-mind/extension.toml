@@ -1,0 +1,9 @@
+id = "mind"
+name = "MIND"
+description = "MIND memory and knowledge graph for the Zed Agent Panel: identity, memories, decisions, to-dos and contacts that persist across sessions."
+version = "0.1.0"
+schema_version = 1
+authors = ["Astra AI <support@theastraway.com>"]
+repository = "https://github.com/theastraway/zed-mind"
+
+[context_servers.mind]

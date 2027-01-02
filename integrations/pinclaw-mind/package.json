@@ -1,0 +1,20 @@
+{
+  "name": "pinclaw-mind",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MIND persistent memory for Pinclaw / Nexting: a mind_memory server tool for the Nexting OpenClaw plugin.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "tsx test/mind-memory.test.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "esbuild src/mind-memory.ts --format=esm --platform=node --target=node22 --outfile=dist/mind-memory.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.8.0"
+  },
+  "repository": { "type": "git", "url": "https://github.com/theastraway/pinclaw-mind.git" }
+}

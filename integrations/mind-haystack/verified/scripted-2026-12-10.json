@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-10T04:04:25+00:00",
+  "model": "scripted",
+  "marker": "haystack-973d82d1",
+  "expected_color": "indigo",
+  "steps": [
+    {
+      "agent": "writer",
+      "calls": [
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "create",
+            "type": "entry",
+            "title": "Haystack MIND check haystack-973d82d1",
+            "content": "Test memory written by a Haystack agent through MIND's MCP server. Marker haystack-973d82d1. The favorite color for marker haystack-973d82d1 is indigo.",
+            "tags": [
+              "haystack-mind-check"
+            ],
+            "source": "haystack"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_remember",
+          "chars": 706,
+          "has_marker": true,
+          "is_error": false
+        }
+      ],
+      "final": "Saved to MIND."
+    },
+    {
+      "agent": "reader attempt 1",
+      "calls": [
+        {
+          "tool": "mind_query",
+          "args": {
+            "query": "favorite color for marker haystack-973d82d1",
+            "retrieve_only": true
+          }
+        },
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "search",
+            "query": "haystack-973d82d1",
+            "limit": 5
+          }
+        },
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "get",
+            "item_id": "bc2badf6-6b1f-4eb9-9c82-84bd2c827af8"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_query",
+          "chars": 37289,
+          "has_marker": false,
+          "is_error": false
+        },
+        {
+          "tool": "mind_remember",
+          "chars": 657,
+          "has_marker": true,
+          "is_error": false
+        },
+        {
+          "tool": "mind_remember",
+          "chars": 706,
+          "has_marker": true,
+          "is_error": false
+        }
+      ],
+      "final": "The favorite color for marker haystack-973d82d1 is indigo."
+    },
+    {
+      "agent": "cleanup (direct tool call)",
+      "calls": [
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "delete",
+            "item_id": "bc2badf6-6b1f-4eb9-9c82-84bd2c827af8"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_remember",
+          "chars": 180,
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "pass": true,
+  "reason": "reader recalled the right color from MIND"
+}

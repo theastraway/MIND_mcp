@@ -1,0 +1,10 @@
+{
+	"id": "mind",
+	"name": "MIND",
+	"version": "0.1.1",
+	"minAppVersion": "1.0.0",
+	"description": "Sync notes to your MIND knowledge graph and ask MIND from any note.",
+	"author": "Anthony Conti / Astra AI",
+	"authorUrl": "https://m-i-n-d.ai",
+	"isDesktopOnly": false
+}

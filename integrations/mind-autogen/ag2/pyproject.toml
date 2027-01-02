@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mind-ag2"
+version = "0.1.0"
+description = "Long-term memory for AG2 agents with MIND, over MCP"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+# AG2 1.4 is built on mcp 2.x, while autogen-ext 0.7 needs mcp<2. That is why
+# AG2 lives in its own project (and its own CI job) next to the AutoGen one.
+dependencies = ["ag2[mcp]>=1.4,<2"]
+
+[project.optional-dependencies]
+openai = ["ag2[mcp,openai]>=1.4,<2"]
+test = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["mind_ag2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

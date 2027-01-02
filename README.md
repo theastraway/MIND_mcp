@@ -12,6 +12,8 @@ Your AI agents forget everything between sessions. MIND fixes that. Connect any 
 
 Part of [MIND](https://github.com/theastraway/MIND): the apps, downloads and Daebot are listed there.
 
+Agent skills and tools live in [integrations/](integrations/README.md). That folder holds GTA MIND, MIND Agent Kit, and every framework adapter. They are part of this repo.
+
 ## What MIND is, in plain words
 
 - **An MCP server that stores your personal knowledge.** Notes, documents, decisions, people, projects and to-dos go into one knowledge graph that belongs to you. Any MCP client can read from it and write to it.

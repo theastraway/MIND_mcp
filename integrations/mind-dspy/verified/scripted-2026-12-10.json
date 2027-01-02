@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-10T05:20:32+00:00",
+  "model": "scripted",
+  "dspy": "3.5.0",
+  "marker": "dspy-a296a169",
+  "expected_color": "indigo",
+  "steps": [
+    {
+      "agent": "writer",
+      "calls": [
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "create",
+            "type": "entry",
+            "title": "DSPy MIND check dspy-a296a169",
+            "content": "Test memory written by a DSPy agent through MIND's MCP server. Marker dspy-a296a169. The favorite color for marker dspy-a296a169 is indigo.",
+            "tags": [
+              "dspy-mind-check"
+            ]
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_remember",
+          "chars": 484,
+          "has_marker": true,
+          "is_error": false
+        }
+      ],
+      "final": "Saved as 8042957d-44af-4c29-8e92-b4bc737898c5.",
+      "termination": "submit"
+    },
+    {
+      "agent": "reader attempt 1",
+      "calls": [
+        {
+          "tool": "mind_query",
+          "args": {
+            "query": "favorite color for marker dspy-a296a169"
+          }
+        },
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "search",
+            "query": "dspy-a296a169",
+            "limit": 5
+          }
+        },
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "get",
+            "item_id": "8042957d-44af-4c29-8e92-b4bc737898c5"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_query",
+          "chars": 30412,
+          "has_marker": false,
+          "is_error": false
+        },
+        {
+          "tool": "mind_remember",
+          "chars": 440,
+          "has_marker": true,
+          "is_error": false
+        },
+        {
+          "tool": "mind_remember",
+          "chars": 484,
+          "has_marker": true,
+          "is_error": false
+        }
+      ],
+      "final": "The favorite color for marker dspy-a296a169 is indigo.",
+      "termination": "submit"
+    },
+    {
+      "agent": "cleanup (direct tool call)",
+      "calls": [
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "delete",
+            "item_id": "8042957d-44af-4c29-8e92-b4bc737898c5"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_remember",
+          "chars": 25,
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "passed": true,
+  "reason": "reader recalled the right color from MIND"
+}

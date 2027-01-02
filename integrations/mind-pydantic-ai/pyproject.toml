@@ -1,0 +1,21 @@
+[project]
+name = "mind-pydantic-ai"
+version = "0.1.0"
+description = "Long-term memory for PydanticAI agents with MIND, over MCP"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = ["pydantic-ai-slim[mcp]>=2.80"]
+
+[project.optional-dependencies]
+anthropic = ["pydantic-ai-slim[anthropic]"]
+openai = ["pydantic-ai-slim[openai]"]
+test = ["pytest", "pytest-asyncio"]
+
+[tool.setuptools]
+packages = ["mind_agent", "mind_check"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

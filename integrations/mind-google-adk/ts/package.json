@@ -1,0 +1,24 @@
+{
+  "name": "mind-google-adk-ts",
+  "private": true,
+  "type": "module",
+  "description": "MIND memory for ADK TypeScript agents, over MCP",
+  "license": "MIT",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "check:live": "tsx check.ts"
+  },
+  "dependencies": {
+    "@google/adk": "^2.5.0",
+    "@modelcontextprotocol/sdk": "^1.26.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

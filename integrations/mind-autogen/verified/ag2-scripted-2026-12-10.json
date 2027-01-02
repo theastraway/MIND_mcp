@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-10T04:40:50+00:00",
+  "framework": "ag2",
+  "model": "scripted",
+  "marker": "ag2-9b683aae",
+  "expected_color": "scarlet",
+  "steps": [
+    {
+      "agent": "writer",
+      "calls": [
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "create",
+            "type": "entry",
+            "title": "AG2 MIND check ag2-9b683aae",
+            "content": "Test memory written by an AG2 agent through MIND's MCP server. Marker ag2-9b683aae. The favorite color for marker ag2-9b683aae is scarlet.",
+            "tags": [
+              "ag2-mind-check"
+            ],
+            "source": "ag2"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_remember",
+          "chars": 480,
+          "has_marker": true,
+          "is_error": false
+        }
+      ],
+      "final": "Saved to MIND."
+    },
+    {
+      "agent": "reader attempt 1",
+      "calls": [
+        {
+          "tool": "mind_query",
+          "args": {
+            "query": "favorite color for marker ag2-9b683aae",
+            "retrieve_only": true
+          }
+        },
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "search",
+            "query": "ag2-9b683aae",
+            "limit": 5
+          }
+        },
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "get",
+            "item_id": "45a5593f-882b-484e-b938-3e587c616b01"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_query",
+          "chars": 37206,
+          "has_marker": false,
+          "is_error": false
+        },
+        {
+          "tool": "mind_remember",
+          "chars": 437,
+          "has_marker": true,
+          "is_error": false
+        },
+        {
+          "tool": "mind_remember",
+          "chars": 480,
+          "has_marker": true,
+          "is_error": false
+        }
+      ],
+      "final": "The favorite color for marker ag2-9b683aae is scarlet."
+    },
+    {
+      "agent": "cleanup",
+      "calls": [
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "delete",
+            "item_id": "45a5593f-882b-484e-b938-3e587c616b01"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_remember",
+          "chars": 25,
+          "has_marker": false,
+          "is_error": false
+        }
+      ],
+      "final": "Deleted."
+    }
+  ],
+  "pass": true,
+  "reason": "reader recalled the right color from MIND"
+}

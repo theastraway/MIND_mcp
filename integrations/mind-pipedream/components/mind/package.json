@@ -1,0 +1,18 @@
+{
+  "name": "@pipedream/mind",
+  "version": "0.0.1",
+  "description": "Pipedream MIND Components",
+  "main": "mind.app.mjs",
+  "keywords": [
+    "pipedream",
+    "mind"
+  ],
+  "homepage": "https://pipedream.com/apps/mind",
+  "author": "Pipedream <support@pipedream.com> (https://pipedream.com/)",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@pipedream/platform": "^3.4.0"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-10T06:44:10+00:00",
+  "model": "scripted",
+  "marker": "afmind-245b1b5f",
+  "expected_color": "magenta",
+  "steps": [
+    {
+      "agent": "writer",
+      "calls": [
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "create",
+            "type": "entry",
+            "title": "Agent Framework MIND check afmind-245b1b5f",
+            "content": "Test memory written by a Microsoft Agent Framework agent through MIND's MCP server. Marker afmind-245b1b5f. The favorite color for marker afmind-245b1b5f is magenta.",
+            "tags": [
+              "af-mind-check"
+            ],
+            "source": "agent-framework"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_remember",
+          "chars": 521,
+          "has_marker": true,
+          "is_error": false
+        }
+      ],
+      "final": "Saved to MIND."
+    },
+    {
+      "agent": "reader attempt 1",
+      "calls": [
+        {
+          "tool": "mind_query",
+          "args": {
+            "query": "favorite color for marker afmind-245b1b5f",
+            "retrieve_only": true
+          }
+        },
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "search",
+            "query": "afmind-245b1b5f",
+            "limit": 5
+          }
+        },
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "get",
+            "item_id": "0e9f871e-2d33-4a3b-bff9-614223a601ee"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_query",
+          "chars": 34246,
+          "has_marker": false,
+          "is_error": false
+        },
+        {
+          "tool": "mind_remember",
+          "chars": 451,
+          "has_marker": true,
+          "is_error": false
+        },
+        {
+          "tool": "mind_remember",
+          "chars": 521,
+          "has_marker": true,
+          "is_error": false
+        }
+      ],
+      "final": "The favorite color for marker afmind-245b1b5f is magenta."
+    },
+    {
+      "agent": "cleanup (direct tool call)",
+      "calls": [
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "delete",
+            "item_id": "0e9f871e-2d33-4a3b-bff9-614223a601ee"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_remember",
+          "chars": 25,
+          "is_error": false
+        }
+      ],
+      "confirmed_gone": true
+    }
+  ],
+  "pass": true,
+  "reason": "reader recalled the right color from MIND"
+}

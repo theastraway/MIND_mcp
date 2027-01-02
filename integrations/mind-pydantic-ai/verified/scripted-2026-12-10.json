@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-10T03:28:55+00:00",
+  "model": "scripted",
+  "marker": "pyd-929403a4",
+  "expected_color": "lavender",
+  "steps": [
+    {
+      "agent": "writer",
+      "calls": [
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "create",
+            "type": "entry",
+            "title": "PydanticAI MIND check pyd-929403a4",
+            "content": "Test memory written by a PydanticAI agent through MIND's MCP server. Marker pyd-929403a4. The favorite color for marker pyd-929403a4 is lavender.",
+            "tags": [
+              "pydantic-ai-mind-check"
+            ],
+            "source": "pydantic-ai"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_remember",
+          "chars": 472,
+          "has_marker": true,
+          "is_error": false
+        }
+      ],
+      "final": "Saved to MIND."
+    },
+    {
+      "agent": "reader attempt 1",
+      "calls": [
+        {
+          "tool": "mind_query",
+          "args": {
+            "query": "favorite color for marker pyd-929403a4",
+            "retrieve_only": true
+          }
+        },
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "search",
+            "query": "pyd-929403a4",
+            "limit": 5
+          }
+        },
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "get",
+            "item_id": "5fe6642e-340f-4f42-973c-774bb76f5845"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_query",
+          "chars": 38243,
+          "has_marker": false,
+          "is_error": false
+        },
+        {
+          "tool": "mind_remember",
+          "chars": 356,
+          "has_marker": true,
+          "is_error": false
+        },
+        {
+          "tool": "mind_remember",
+          "chars": 472,
+          "has_marker": true,
+          "is_error": false
+        }
+      ],
+      "final": "The favorite color for marker pyd-929403a4 is lavender."
+    },
+    {
+      "agent": "cleaner",
+      "calls": [
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "delete",
+            "item_id": "5fe6642e-340f-4f42-973c-774bb76f5845"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_remember",
+          "chars": 21,
+          "has_marker": false,
+          "is_error": false
+        }
+      ],
+      "final": "Deleted."
+    }
+  ],
+  "pass": true,
+  "reason": "reader recalled the right color from MIND"
+}

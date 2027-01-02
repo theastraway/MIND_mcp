@@ -1,0 +1,21 @@
+{
+	"node": "@astramindapp/n8n-nodes-mind.mindTrigger",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": [
+		"Data & Storage",
+		"Productivity"
+	],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/theastraway/n8n-nodes-mind#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/theastraway/n8n-nodes-mind#readme"
+			}
+		]
+	}
+}

@@ -1,0 +1,5 @@
+{
+  /// Your MIND API key (starts with "mind_").
+  /// Create one at https://m-i-n-d.ai → Settings → Developer → API Keys.
+  "mind_api_key": "YOUR_MIND_API_KEY"
+}

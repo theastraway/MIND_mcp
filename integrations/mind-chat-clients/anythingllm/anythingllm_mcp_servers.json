@@ -1,0 +1,62 @@
+{
+  "mcpServers": {
+    "mind": {
+      "type": "streamable",
+      "url": "https://m-i-n-d.ai/mcp",
+      "headers": {
+        "X-API-Key": "mind_your_key_here"
+      },
+      "anythingllm": {
+        "autoStart": true,
+        "suppressedTools": [
+          "mind_accounts",
+          "mind_admin",
+          "mind_agents",
+          "mind_automate",
+          "mind_books",
+          "mind_bootstrap_templates",
+          "mind_budget",
+          "mind_checklists",
+          "mind_crm",
+          "mind_email",
+          "mind_featured",
+          "mind_focuses",
+          "mind_folder_routes",
+          "mind_folder_suggest",
+          "mind_folders",
+          "mind_forms",
+          "mind_get_template",
+          "mind_graph",
+          "mind_insights",
+          "mind_invoices",
+          "mind_library",
+          "mind_life",
+          "mind_list_templates",
+          "mind_mindmap",
+          "mind_moneymind",
+          "mind_notify",
+          "mind_osint",
+          "mind_personas",
+          "mind_profile",
+          "mind_projects",
+          "mind_research",
+          "mind_save_typed",
+          "mind_sense",
+          "mind_sessions",
+          "mind_share",
+          "mind_sheets",
+          "mind_sign",
+          "mind_social",
+          "mind_social_analytics",
+          "mind_tasks",
+          "mind_tickets",
+          "mind_timer",
+          "mind_todos",
+          "mind_trader",
+          "mind_train",
+          "mind_workspaces"
+        ]
+      }
+    }
+  }
+}

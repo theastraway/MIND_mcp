@@ -1,0 +1,20 @@
+[project]
+name = "mind-agent-framework"
+version = "0.1.0"
+description = "Long-term memory for Microsoft Agent Framework agents with MIND, over MCP"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+# Agent Framework's MCP tools need the mcp package (2.x) and tenacity, which
+# agent-framework-core does not install by itself.
+dependencies = ["agent-framework-core>=1.27,<2", "mcp>=2.2,<3", "tenacity>=9.1.4,<10"]
+
+[project.optional-dependencies]
+openai = ["agent-framework-openai>=1.18,<2"]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["mind_agent", "mind_check"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

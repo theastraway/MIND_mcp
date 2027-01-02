@@ -1,0 +1,25 @@
+# MIND for LibreChat, one key per user.
+# Each user enters their own MIND key the first time they connect (or later under
+# MCP Settings), so every person reads and writes only their own MIND.
+# Schema: LibreChat docs, librechat_yaml/object_structure/mcp_servers (customUserVars).
+version: 1.3.19
+
+mcpServers:
+  mind:
+    type: streamable-http
+    url: https://m-i-n-d.ai/mcp
+    headers:
+      X-API-Key: "{{MIND_API_KEY}}"
+    customUserVars:
+      MIND_API_KEY:
+        title: "MIND API key"
+        description: 'Create one at <a href="https://m-i-n-d.ai" target="_blank">m-i-n-d.ai</a> under Settings, Developer, API Keys.'
+        sensitive: true
+    requiresOAuth: false
+    timeout: 60000
+    toolFilter:
+      include:
+        - mind_query
+        - mind_remember
+        - mind_context
+    serverInstructions: true

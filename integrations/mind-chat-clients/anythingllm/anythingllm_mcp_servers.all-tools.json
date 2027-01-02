@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "mind": {
+      "type": "streamable",
+      "url": "https://m-i-n-d.ai/mcp",
+      "headers": {
+        "X-API-Key": "mind_your_key_here"
+      },
+      "anythingllm": {
+        "autoStart": true
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "name": "@astramindapp/mastra",
+  "version": "0.1.0",
+  "description": "MIND long-term memory for Mastra agents: remember, query, context, to-do and project tools plus mindInstructions() for dynamic agent instructions.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "rm -rf dist && tsc -p .",
+    "typecheck": "tsc -p . --noEmit",
+    "test": "vitest run test/unit.test.ts",
+    "test:live": "vitest run test/live.test.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mastra",
+    "mastra-tools",
+    "ai",
+    "agents",
+    "memory",
+    "agent-memory",
+    "knowledge-graph",
+    "mind",
+    "llm",
+    "tools"
+  ],
+  "homepage": "https://github.com/theastraway/mind-mastra#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theastraway/mind-mastra.git"
+  },
+  "bugs": {
+    "url": "https://github.com/theastraway/mind-mastra/issues"
+  },
+  "author": "Astra AI <https://m-i-n-d.ai>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "peerDependencies": {
+    "@mastra/core": "^1.0.0",
+    "zod": "^3.25.0 || ^4.0.0"
+  },
+  "devDependencies": {
+    "@mastra/core": "^1.88.0",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  }
+}

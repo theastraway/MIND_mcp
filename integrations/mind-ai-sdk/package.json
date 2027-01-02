@@ -1,0 +1,63 @@
+{
+  "name": "@astramindapp/ai-sdk",
+  "version": "0.1.0",
+  "description": "MIND long-term memory for the Vercel AI SDK: remember, query, context and to-do tools plus a withMindContext() system-prompt helper.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "rm -rf dist && tsc -p .",
+    "typecheck": "tsc -p . --noEmit",
+    "test": "vitest run test/unit.test.ts",
+    "test:live": "vitest run test/live.test.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "ai",
+    "ai-sdk",
+    "vercel-ai-sdk",
+    "memory",
+    "agent-memory",
+    "knowledge-graph",
+    "mind",
+    "llm",
+    "tools"
+  ],
+  "homepage": "https://github.com/theastraway/mind-ai-sdk#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theastraway/mind-ai-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/theastraway/mind-ai-sdk/issues"
+  },
+  "author": "Astra AI <https://m-i-n-d.ai>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "ai": "^6.0.0 || ^7.0.0",
+    "zod": "^3.25.76 || ^4.1.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "ai": "^7.1.3",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0",
+    "zod": "^4.1.8"
+  }
+}

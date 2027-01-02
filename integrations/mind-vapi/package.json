@@ -1,0 +1,58 @@
+{
+  "name": "@astramindapp/vapi",
+  "version": "0.1.0",
+  "description": "Long-term memory for Vapi voice assistants: a small server-URL webhook that gives an assistant mind_remember and mind_recall tools backed by MIND, and can save end-of-call reports.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "mind-vapi": "dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p . && chmod +x dist/bin.js",
+    "typecheck": "tsc -p . --noEmit",
+    "test": "vitest run test/unit.test.ts",
+    "test:live": "vitest run test/live.test.ts --testTimeout=180000 --hookTimeout=180000",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "vapi",
+    "voice-ai",
+    "voice-agent",
+    "memory",
+    "long-term-memory",
+    "agent-memory",
+    "knowledge-graph",
+    "mind",
+    "webhook"
+  ],
+  "author": "Astra AI <https://m-i-n-d.ai>",
+  "license": "MIT",
+  "homepage": "https://github.com/theastraway/mind-vapi#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theastraway/mind-vapi.git"
+  },
+  "bugs": {
+    "url": "https://github.com/theastraway/mind-vapi/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

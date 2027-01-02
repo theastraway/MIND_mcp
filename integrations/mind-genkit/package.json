@@ -1,0 +1,66 @@
+{
+  "name": "@astramindapp/genkit",
+  "version": "0.1.0",
+  "description": "MIND long-term memory for Google Genkit: a Genkit plugin with mind_remember / mind_query / mind_context tools, a mind/memory retriever and a mind/memory indexer.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "rm -rf dist && tsc -p .",
+    "typecheck": "tsc -p . --noEmit",
+    "test": "vitest run test/unit.test.ts",
+    "test:live": "vitest run test/live.test.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "genkit",
+    "genkit-plugin",
+    "genkit-retriever",
+    "genkit-indexer",
+    "genkitx",
+    "firebase",
+    "ai",
+    "agents",
+    "memory",
+    "agent-memory",
+    "knowledge-graph",
+    "rag",
+    "mind",
+    "llm"
+  ],
+  "homepage": "https://github.com/theastraway/mind-genkit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theastraway/mind-genkit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/theastraway/mind-genkit/issues"
+  },
+  "author": "Astra AI <https://m-i-n-d.ai>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "genkit": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "genkit": "^1.45.0",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.12"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-10T04:02:05+00:00",
+  "model": "scripted",
+  "marker": "smol-ea40668e",
+  "expected_color": "turquoise",
+  "steps": [
+    {
+      "agent": "writer",
+      "calls": [
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "create",
+            "type": "entry",
+            "title": "smolagents MIND check smol-ea40668e",
+            "content": "Test memory written by a smolagents agent through MIND's MCP server. Marker smol-ea40668e. The favorite color for marker smol-ea40668e is turquoise.",
+            "tags": [
+              "smolagents-mind-check"
+            ],
+            "source": "smolagents"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_remember",
+          "chars": 505,
+          "has_marker": true,
+          "is_error": false
+        }
+      ],
+      "final": "Saved to MIND."
+    },
+    {
+      "agent": "reader attempt 1",
+      "calls": [
+        {
+          "tool": "mind_query",
+          "args": {
+            "query": "favorite color for marker smol-ea40668e",
+            "retrieve_only": true
+          }
+        },
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "search",
+            "query": "smol-ea40668e",
+            "limit": 5
+          }
+        },
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "get",
+            "item_id": "904fcd4f-f63c-4710-9b64-735d7199ed03"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_query",
+          "chars": 38081,
+          "has_marker": false,
+          "is_error": false
+        },
+        {
+          "tool": "mind_remember",
+          "chars": 452,
+          "has_marker": true,
+          "is_error": false
+        },
+        {
+          "tool": "mind_remember",
+          "chars": 505,
+          "has_marker": true,
+          "is_error": false
+        }
+      ],
+      "final": "The favorite color for marker smol-ea40668e is turquoise."
+    },
+    {
+      "agent": "cleanup (direct tool call)",
+      "calls": [
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "delete",
+            "item_id": "904fcd4f-f63c-4710-9b64-735d7199ed03"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_remember",
+          "chars": 25,
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "pass": true,
+  "reason": "reader recalled the right color from MIND"
+}

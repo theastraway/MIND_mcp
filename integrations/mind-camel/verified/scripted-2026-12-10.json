@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-10T05:37:56+00:00",
+  "model": "scripted",
+  "marker": "camel-684836dd",
+  "expected_color": "lavender",
+  "steps": [
+    {
+      "agent": "writer",
+      "calls": [
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "create",
+            "type": "entry",
+            "title": "CAMEL MIND check camel-684836dd",
+            "content": "Test memory written by a CAMEL agent through MIND's MCP server. Marker camel-684836dd. The favorite color for marker camel-684836dd is lavender.",
+            "tags": [
+              "camel-mind-check"
+            ],
+            "source": "camel"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_remember",
+          "chars": 492,
+          "has_marker": true,
+          "is_error": false
+        }
+      ],
+      "final": "Saved to MIND."
+    },
+    {
+      "agent": "reader attempt 1",
+      "calls": [
+        {
+          "tool": "mind_query",
+          "args": {
+            "query": "favorite color for marker camel-684836dd",
+            "retrieve_only": true
+          }
+        },
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "search",
+            "query": "camel-684836dd",
+            "limit": 5
+          }
+        },
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "get",
+            "item_id": "f36e478a-49a2-4fc5-8eb7-2c4d1b9bb3f9"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_query",
+          "chars": 33446,
+          "has_marker": false,
+          "is_error": false
+        },
+        {
+          "tool": "mind_remember",
+          "chars": 443,
+          "has_marker": true,
+          "is_error": false
+        },
+        {
+          "tool": "mind_remember",
+          "chars": 492,
+          "has_marker": true,
+          "is_error": false
+        }
+      ],
+      "final": "The favorite color for marker camel-684836dd is lavender."
+    },
+    {
+      "agent": "cleanup (direct tool call)",
+      "calls": [
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "delete",
+            "item_id": "f36e478a-49a2-4fc5-8eb7-2c4d1b9bb3f9"
+          }
+        },
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "search",
+            "query": "camel-684836dd"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_remember",
+          "chars": 25,
+          "is_error": false
+        },
+        {
+          "tool": "mind_remember",
+          "marker_still_found": false
+        }
+      ]
+    }
+  ],
+  "pass": true,
+  "reason": "reader recalled the right color from MIND"
+}

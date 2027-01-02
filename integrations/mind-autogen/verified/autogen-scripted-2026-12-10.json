@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-10T04:33:50+00:00",
+  "model": "scripted",
+  "marker": "autogen-feea6de4",
+  "expected_color": "saffron",
+  "steps": [
+    {
+      "agent": "writer",
+      "calls": [
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "create",
+            "type": "entry",
+            "title": "AutoGen MIND check autogen-feea6de4",
+            "content": "Test memory written by an AutoGen agent through MIND's MCP server. Marker autogen-feea6de4. The favorite color for marker autogen-feea6de4 is saffron.",
+            "tags": [
+              "autogen-mind-check"
+            ],
+            "source": "autogen"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_remember",
+          "chars": 504,
+          "has_marker": true,
+          "is_error": false
+        }
+      ],
+      "final": "Saved to MIND."
+    },
+    {
+      "agent": "reader attempt 1",
+      "calls": [
+        {
+          "tool": "mind_query",
+          "args": {
+            "query": "favorite color for marker autogen-feea6de4",
+            "retrieve_only": true
+          }
+        },
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "search",
+            "query": "autogen-feea6de4",
+            "limit": 5
+          }
+        },
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "get",
+            "item_id": "95cb614c-c69f-4f72-84c6-4e1fa198cfc6"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_query",
+          "chars": 37838,
+          "has_marker": false,
+          "is_error": false
+        },
+        {
+          "tool": "mind_remember",
+          "chars": 449,
+          "has_marker": true,
+          "is_error": false
+        },
+        {
+          "tool": "mind_remember",
+          "chars": 504,
+          "has_marker": true,
+          "is_error": false
+        }
+      ],
+      "final": "The favorite color for marker autogen-feea6de4 is saffron."
+    },
+    {
+      "agent": "cleanup (direct workbench call)",
+      "calls": [
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "delete",
+            "item_id": "95cb614c-c69f-4f72-84c6-4e1fa198cfc6"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_remember",
+          "chars": 25,
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "pass": true,
+  "reason": "reader recalled the right color from MIND"
+}

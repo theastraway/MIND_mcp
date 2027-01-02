@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-10T06:48:01+00:00",
+  "model": "scripted",
+  "marker": "beemind-878b3044",
+  "expected_color": "indigo",
+  "steps": [
+    {
+      "agent": "writer",
+      "calls": [
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "create",
+            "type": "entry",
+            "title": "BeeAI MIND check beemind-878b3044",
+            "content": "Test memory written by an IBM BeeAI Framework agent through MIND's MCP server. Marker beemind-878b3044. The favorite color for marker beemind-878b3044 is indigo.",
+            "tags": [
+              "beeai-mind-check"
+            ],
+            "source": "beeai"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_remember",
+          "chars": 481,
+          "has_marker": true,
+          "is_error": false
+        }
+      ],
+      "final": "Saved to MIND."
+    },
+    {
+      "agent": "reader attempt 1",
+      "calls": [
+        {
+          "tool": "mind_query",
+          "args": {
+            "query": "favorite color for marker beemind-878b3044",
+            "retrieve_only": true
+          }
+        },
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "search",
+            "query": "beemind-878b3044",
+            "limit": 5
+          }
+        },
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "get",
+            "item_id": "9f2f7fd7-0058-4210-87c8-c03969e01a47"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_query",
+          "chars": 34590,
+          "has_marker": false,
+          "is_error": false
+        },
+        {
+          "tool": "mind_remember",
+          "chars": 349,
+          "has_marker": true,
+          "is_error": false
+        },
+        {
+          "tool": "mind_remember",
+          "chars": 481,
+          "has_marker": true,
+          "is_error": false
+        }
+      ],
+      "final": "The favorite color for marker beemind-878b3044 is indigo."
+    },
+    {
+      "agent": "cleanup (direct tool call)",
+      "calls": [
+        {
+          "tool": "mind_remember",
+          "args": {
+            "action": "delete",
+            "item_id": "9f2f7fd7-0058-4210-87c8-c03969e01a47"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "mind_remember",
+          "chars": 21,
+          "is_error": false
+        }
+      ],
+      "confirmed_gone": true
+    }
+  ],
+  "pass": true,
+  "reason": "reader recalled the right color from MIND"
+}

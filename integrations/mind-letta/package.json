@@ -1,0 +1,24 @@
+{
+  "name": "mind-letta",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MIND long-term memory for Letta agents over MCP: a verified Letta Agent SDK example.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theastraway/mind-letta.git"
+  },
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "start": "node example.mjs",
+    "test": "node --test test/check.test.mjs",
+    "check": "node --check example.mjs && node --check check.mjs"
+  },
+  "dependencies": {
+    "@letta-ai/letta-agent-sdk": "^0.8.93",
+    "@letta-ai/letta-code": "^0.34.98"
+  }
+}

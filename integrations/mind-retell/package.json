@@ -1,0 +1,59 @@
+{
+  "name": "@astramindapp/retell",
+  "version": "0.1.0",
+  "description": "Long-term memory for Retell AI voice agents: a custom-function and webhook server backed by MIND (recall, remember, save analyzed calls).",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "mind-retell": "dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p . && chmod +x dist/bin.js",
+    "typecheck": "tsc -p . --noEmit",
+    "test": "vitest run test/unit.test.ts",
+    "test:live": "vitest run test/live.test.ts --testTimeout=180000 --hookTimeout=180000",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "retell",
+    "retell-ai",
+    "voice-agent",
+    "voice-ai",
+    "memory",
+    "long-term-memory",
+    "mind",
+    "knowledge-graph",
+    "custom-function",
+    "webhook"
+  ],
+  "author": "Astra AI <https://m-i-n-d.ai>",
+  "license": "MIT",
+  "homepage": "https://github.com/theastraway/mind-retell#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theastraway/mind-retell.git"
+  },
+  "bugs": {
+    "url": "https://github.com/theastraway/mind-retell/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

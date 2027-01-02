@@ -1,0 +1,61 @@
+{
+  "name": "@astramindapp/elevenlabs",
+  "version": "0.1.0",
+  "description": "Long-term memory for ElevenLabs Agents (Conversational AI): server tools backed by MIND for recall and remember, plus saved post-call transcripts.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "mind-elevenlabs": "dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p . && chmod +x dist/bin.js",
+    "typecheck": "tsc -p . --noEmit",
+    "test": "vitest run test/unit.test.ts",
+    "test:live": "vitest run test/live.test.ts --testTimeout=180000 --hookTimeout=180000",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "elevenlabs",
+    "elevenlabs-agents",
+    "conversational-ai",
+    "voice-agent",
+    "voice-ai",
+    "memory",
+    "long-term-memory",
+    "mind",
+    "knowledge-graph",
+    "server-tools",
+    "webhook",
+    "mcp"
+  ],
+  "author": "Astra AI <https://m-i-n-d.ai>",
+  "license": "MIT",
+  "homepage": "https://github.com/theastraway/mind-elevenlabs#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theastraway/mind-elevenlabs.git"
+  },
+  "bugs": {
+    "url": "https://github.com/theastraway/mind-elevenlabs/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

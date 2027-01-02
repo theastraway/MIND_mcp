@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-10T05:45:48+00:00",
+  "langflow": "1.14.0",
+  "server": "https://www.m-i-n-d.ai/mcp (streamable HTTP)",
+  "marker": "langflow-1d21de04",
+  "steps": [
+    {
+      "step": "create",
+      "args": {
+        "action": "create",
+        "type": "entry",
+        "title": "Langflow MIND check langflow-1d21de04",
+        "content": "Langflow MIND check langflow-1d21de04: written by the Langflow MCP Tools component. Safe to delete.",
+        "tags": "[\"langflow-mind-check\"]"
+      },
+      "status": 200,
+      "chars": 992,
+      "has_marker": true
+    },
+    {
+      "step": "search",
+      "args": {
+        "action": "search",
+        "query": "langflow-1d21de04"
+      },
+      "status": 200,
+      "chars": 1037,
+      "has_marker": true
+    },
+    {
+      "step": "delete",
+      "args": {
+        "action": "delete",
+        "item_id": "41e7ec4d-fca2-4eff-8e8e-f5d15a931269"
+      },
+      "status": 200,
+      "chars": 38,
+      "has_marker": false
+    },
+    {
+      "step": "confirm-gone",
+      "args": {
+        "action": "search",
+        "query": "langflow-1d21de04"
+      },
+      "status": 200,
+      "chars": 71,
+      "has_marker": false
+    }
+  ],
+  "item_id": "41e7ec4d-fca2-4eff-8e8e-f5d15a931269",
+  "deleted": true,
+  "result": "PASS"
+}

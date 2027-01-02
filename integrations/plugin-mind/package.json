@@ -1,0 +1,96 @@
+{
+  "name": "@astramindapp/plugin-mind",
+  "version": "0.1.0",
+  "description": "MIND persistent memory for elizaOS agents: remember and recall actions plus a context provider backed by your MIND knowledge graph.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p .",
+    "typecheck": "tsc -p . --noEmit",
+    "test": "vitest run test/unit.test.ts",
+    "test:live": "vitest run test/live.test.ts --testTimeout=180000 --hookTimeout=180000",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "plugin",
+    "elizaos",
+    "elizaos-plugins",
+    "eliza",
+    "memory",
+    "agent-memory",
+    "knowledge-graph",
+    "mind",
+    "ai",
+    "agents"
+  ],
+  "author": "Astra AI <https://m-i-n-d.ai>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theastraway/plugin-mind.git"
+  },
+  "homepage": "https://github.com/theastraway/plugin-mind#readme",
+  "bugs": {
+    "url": "https://github.com/theastraway/plugin-mind/issues"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "peerDependencies": {
+    "@elizaos/core": ">=2.0.0"
+  },
+  "devDependencies": {
+    "@elizaos/core": "2.0.5",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "agentConfig": {
+    "pluginType": "elizaos:plugin:1.0.0",
+    "pluginParameters": {
+      "MIND_API_KEY": {
+        "type": "string",
+        "description": "MIND API key (starts with mind_). Create one at m-i-n-d.ai, Settings, Developer, API Keys.",
+        "required": true,
+        "sensitive": true
+      },
+      "MIND_BASE_URL": {
+        "type": "string",
+        "description": "MIND API base URL. Default https://m-i-n-d.ai.",
+        "required": false,
+        "sensitive": false
+      },
+      "MIND_CONTEXT": {
+        "type": "string",
+        "description": "Set to off to stop adding MIND context to every message.",
+        "required": false,
+        "sensitive": false
+      },
+      "MIND_CONTEXT_TIMEOUT_MS": {
+        "type": "number",
+        "description": "How long the context provider waits for MIND before answering without it. Default 2500.",
+        "required": false,
+        "sensitive": false
+      },
+      "MIND_CONTEXT_MAX_CHARS": {
+        "type": "number",
+        "description": "Maximum characters of MIND context added to a turn. Default 4000.",
+        "required": false,
+        "sensitive": false
+      }
+    }
+  }
+}

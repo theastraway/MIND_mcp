@@ -1,0 +1,22 @@
+{
+  "name": "mind-pipedream",
+  "private": true,
+  "version": "0.0.1",
+  "description": "MIND app components for Pipedream (mirror of components/mind submitted to PipedreamHQ/pipedream)",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theastraway/mind-pipedream.git"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check:upstream": "bash scripts/upstream-check.sh"
+  },
+  "dependencies": {
+    "@pipedream/platform": "^3.4.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

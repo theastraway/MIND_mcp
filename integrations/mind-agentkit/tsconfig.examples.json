@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": ".",
+    "paths": { "@astramindapp/agentkit": ["./src/index.ts"] }
+  },
+  "include": ["examples"]
+}

@@ -1,0 +1,67 @@
+{
+	"name": "@astramindapp/n8n-nodes-mind",
+	"version": "0.1.1",
+	"description": "n8n nodes for MIND: remember and query memory, manage to-dos and CRM contacts, and trigger on new to-dos.",
+	"license": "MIT",
+	"homepage": "https://github.com/theastraway/n8n-nodes-mind#readme",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"mind",
+		"memory",
+		"knowledge-graph",
+		"crm",
+		"todos"
+	],
+	"author": {
+		"name": "Astra AI",
+		"email": "anthony@theastraway.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/theastraway/n8n-nodes-mind.git"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist",
+		"!dist/tsconfig.tsbuildinfo",
+		"!dist/package.json",
+		"README.md",
+		"LICENSE.md"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/MindApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Mind/Mind.node.js",
+			"dist/nodes/MindTrigger/MindTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "*",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"release-it": "^21.1.0",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	},
+	"bugs": {
+		"url": "https://github.com/theastraway/n8n-nodes-mind/issues"
+	},
+	"publishConfig": {
+		"access": "public"
+	}
+}
